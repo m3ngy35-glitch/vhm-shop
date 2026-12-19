@@ -1,0 +1,1355 @@
+<!doctype html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fteG121BrLZl6zhuxoXzROtI8vVtcjw/MnxYUoDHuRg='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https://firebasestorage.googleapis.com https://wsrv.nl; connect-src https://firestore.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#FFFFFF">
+<title>VH MEN · Shop</title>
+<meta name="description" content="VH MEN · សម្លៀកបំពាក់បុរស។ មើលកូដ រូប និងសាយ រួចឆាតកុម្ម៉ង់តាម Telegram ឬ Messenger។">
+<meta property="og:title" content="VH MEN · Shop">
+<meta property="og:description" content="សម្លៀកបំពាក់បុរស · Men's clothing. Pick a code, then chat with us on Telegram or Messenger.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<style>
+:root{--ink:#15171A;--g1:#F4F4F2;--g2:#EEEEEC;--l1:#D6D6D3;--l2:#E4E4E2;--l3:#ECECEA;--l4:#C9C9C5;--mu:#5E6470;--mu2:#4B5059;--gr:#0B5A49;--grb:#E7F3EF;--rd:#B42318;--kh:"Kantumruy Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ar:Archivo,"Kantumruy Pro",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 15px/1.55 var(--kh);-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;border-radius:0}
+input{border-radius:0}
+h1,h2,h3,p{margin:0}
+img{display:block;width:100%;height:100%;object-fit:cover}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#app{max-width:1200px;margin:0 auto;min-height:100vh}
+.en{font-family:var(--ar);font-stretch:125%;font-weight:800;letter-spacing:.02em}
+.mu{color:var(--mu)}
+.strip{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-bottom:1px solid var(--l2);font-size:12.5px;font-weight:600;letter-spacing:.02em}
+.strip .chev{margin-left:auto;display:flex}
+.dot{width:8px;height:8px;background:var(--rd);flex:none}
+.dot.on{animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.top{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 4px;border-bottom:1px solid var(--l3);background:#fff}
+.top>div{display:flex;align-items:center;gap:2px}
+.ib{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex:none}
+.wm{font-family:var(--ar);font-stretch:125%;font-weight:800;font-size:20px;letter-spacing:.02em;white-space:nowrap}
+.btn{min-height:48px;padding:6px 20px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13.5px;font-weight:600;letter-spacing:.05em;text-align:center;border:1.5px solid var(--ink);line-height:1.3}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.line{background:#fff;color:var(--ink)}
+.btns{display:grid;gap:8px}
+.btns.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero{position:relative;display:block;aspect-ratio:4/5;max-height:82vh;background:var(--g2);overflow:hidden}
+.hero-t{position:absolute;left:0;right:0;bottom:0;padding:20px 16px 22px;background:rgba(255,255,255,.92);display:flex;flex-direction:column;gap:10px}
+.hero-t b{font-size:26px;line-height:1.3}
+.hero-t .en{font-size:15px;margin-top:-6px}
+.hero-t .btn{align-self:flex-start}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:24px 16px 10px}
+.sec h2{font-size:17px;font-weight:700}
+.sec h2 .en{font-size:13px}
+.more{font-size:12.5px;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:flex;align-items:center}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 8px;padding:0 16px}
+.tile{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;min-width:0}
+.tile .sq{aspect-ratio:1/1;background:var(--g2);overflow:hidden}
+.tile small{font-weight:400;color:var(--mu);letter-spacing:.03em;font-size:inherit}
+.row{display:flex;gap:8px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.mini{width:150px;flex:none;display:flex;flex-direction:column;gap:6px}
+.banner{margin:28px 16px 0;padding:16px;background:var(--g1);display:flex;align-items:center;gap:12px;min-height:64px}
+.banner span{display:flex;flex-direction:column;flex:1;font-size:13px;color:var(--mu2)}
+.banner b{font-size:15px;color:var(--ink)}
+.steps{display:flex;flex-direction:column;gap:14px;padding:0 16px}
+.stp{display:flex;gap:14px;align-items:flex-start}
+.stp>b{width:32px;height:32px;flex:none;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--ar);font-stretch:125%}
+.stp>span{display:flex;flex-direction:column;font-size:14px;font-weight:600}
+.stp small{font-weight:400;color:var(--mu);font-size:12.5px}
+footer{margin-top:40px;background:var(--g1);padding:28px 16px 36px;display:flex;flex-direction:column;gap:16px;font-size:13px}
+footer nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+footer nav a,.social a{min-height:40px;display:flex;align-items:center}
+.social{display:flex;flex-wrap:wrap;gap:0 20px;font-family:var(--ar);font-stretch:125%;font-weight:800;font-size:12px;letter-spacing:.04em}
+.scam{font-size:12.5px;color:var(--mu2);border-left:3px solid var(--rd);padding-left:10px}
+.ttl{padding:18px 16px 2px;font-size:30px;line-height:1.3;font-weight:700}
+.ttl-en{padding:0 16px 16px;font-size:20px}
+.tabs{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;padding:0 16px;border-bottom:1px solid var(--l1)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;height:46px;display:flex;align-items:center;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--mu);font-size:13px;letter-spacing:.02em;white-space:nowrap}
+.tab[aria-current=page],.tab[aria-selected=true]{border-color:var(--ink);color:var(--ink);font-weight:700}
+.tabs.full{gap:0}.tabs.full .tab{flex:1;justify-content:center;height:48px;font-size:13.5px}
+.bar{position:sticky;top:0;z-index:10;background:#fff;min-height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 16px;border-bottom:1px solid var(--l3)}
+.bar .count{font-size:13px;color:var(--mu)}
+.fbtn{height:44px;padding:0 10px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.finder{padding:16px;background:var(--g1);display:flex;flex-direction:column;gap:10px}
+.finder b{font-size:15px}
+.bands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.bands button{height:44px;border:1px solid var(--l4);background:#fff;font-size:14px}
+.bands button[aria-pressed=true]{border:1.5px solid var(--ink);background:var(--ink);color:#fff;font-weight:700}
+.note{padding:10px 16px;font-size:12.5px;color:var(--mu2);background:var(--g1)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2px;padding-top:2px}
+.card{display:flex;flex-direction:column;min-width:0}
+.ph{position:relative;aspect-ratio:2/3;background:var(--g2);overflow:hidden}
+.cb{padding:10px 12px 18px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.nm{font-size:13px;font-weight:500;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr{font-size:14px;font-weight:700}
+.pr small{font-weight:400;font-size:12px;color:var(--mu)}
+.sw{display:flex;align-items:center;gap:4px;font-size:11.5px}
+.sw i{width:10px;height:10px;border:1px solid #9A9DA3;display:block;background:var(--g2)}
+.sz{display:flex;flex-wrap:wrap;gap:0 7px;font-size:11.5px;letter-spacing:.02em}
+.sz s{color:#6B7078}
+.fit{font-size:11.5px;font-weight:600;color:var(--gr)}
+.fit.unk{color:var(--mu);font-weight:400}
+.badge{position:absolute;left:0;top:0;padding:4px 8px;background:#fff;color:var(--rd);font-size:11px;font-weight:700;letter-spacing:.03em}
+.ask{padding:32px 16px 40px;display:flex;flex-direction:column;gap:6px;text-align:center}
+.ask b{font-size:16px}
+.ask .btns{margin-top:10px}
+.pp{display:block}
+.gal{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track .ph{flex:0 0 100%;scroll-snap-align:start}
+.gn{position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.92);padding:2px 8px;font-size:12px;font-weight:600}
+.share{position:absolute;right:6px;top:6px;background:rgba(255,255,255,.92)}
+.info{padding:16px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.pcode{font-size:15px;font-weight:600;letter-spacing:.02em;text-transform:uppercase}
+.pkm{font-size:14px;color:var(--mu2);margin-top:2px}
+.pprice{font-size:22px;font-weight:700}
+.pprice small{font-size:14px;font-weight:400;color:var(--mu)}
+.chk{font-size:12.5px;color:var(--gr);background:var(--grb);padding:6px 10px;align-self:flex-start}
+.chk.warn{color:var(--mu2);background:var(--g1)}
+.lbl{font-size:13px;font-weight:600;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.lbl small{font-weight:400;color:var(--mu)}
+.cols{display:flex;flex-wrap:wrap;gap:8px}
+.col{width:48px;height:48px;padding:3px;border:1px solid var(--l1);background:#fff}
+.col[aria-pressed=true]{border:1.5px solid var(--ink)}
+.col i{display:block;width:100%;height:100%;border:1px solid rgba(0,0,0,.12);background-color:var(--g2)}
+.col.out{opacity:.5}
+.col.out i{background-image:linear-gradient(to top right,transparent 47%,#6B7078 48%,#6B7078 52%,transparent 53%)}
+.sizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.size{height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:14px;font-weight:600;border:1px solid var(--l4);background:#fff}
+.size small{font-size:10.5px;font-weight:500;color:var(--mu);text-decoration:none}
+.size.fitme small{color:var(--gr);font-weight:700}
+.size[aria-pressed=true]{border:1.5px solid var(--ink);background:var(--ink);color:#fff}
+.size[aria-pressed=true] small{color:#fff}
+.size.out{border-color:var(--l2);background:var(--g1);color:#6B7078;cursor:default}
+.size.out .sn{text-decoration:line-through}
+.wbox{background:var(--g1);padding:14px;display:flex;flex-direction:column;gap:10px}
+.wbox>b{font-size:14px}
+.wbox>b small{display:block;font-weight:400;color:var(--mu);font-size:12px}
+.step{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.stepper{display:flex}
+.stepper button{width:48px;height:48px;border:1px solid var(--l4);background:#fff;font-size:20px}
+.stepper label{display:flex;align-items:center;height:48px;border-top:1px solid var(--l4);border-bottom:1px solid var(--l4);background:#fff;padding-right:10px;font-weight:700}
+.stepper input{width:56px;height:46px;border:0;text-align:center;font-weight:700;font-size:16px;background:transparent;-moz-appearance:textfield;appearance:textfield}
+.stepper input::-webkit-inner-spin-button,.stepper input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.rec{font-size:15px;font-weight:700;color:var(--gr)}
+.rec.no{color:var(--mu2);font-weight:600}
+.recnote{font-size:12.5px;color:var(--rd)}
+.sum{font-size:13px;color:var(--mu2)}
+.hint{font-size:12px;color:var(--mu)}
+details{border-top:1px solid var(--l2)}
+details:last-of-type{border-bottom:1px solid var(--l2)}
+summary{list-style:none;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13.5px;font-weight:600;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:18px;font-weight:400}
+details[open] summary::after{content:"−"}
+details>div{padding:0 0 16px;font-size:13.5px;white-space:pre-line;display:flex;flex-direction:column;gap:8px}
+details>div small{color:var(--mu)}
+table.gt{width:100%;border-collapse:collapse;font-size:14px;white-space:normal}
+.gt th{text-align:left;font-size:12px;color:var(--mu);font-weight:600;padding:6px 8px}
+.gt td{border-top:1px solid var(--l2);padding:10px 8px}
+.gt tr.hit td{background:var(--grb);color:#0B4A3D;font-weight:700}
+.msg{padding:28px 16px;display:flex;flex-direction:column;gap:12px}
+.msg h1{font-size:24px;line-height:1.35}
+.msg p{color:var(--mu2);font-size:14px}
+.bigcode{font-family:var(--ar);font-stretch:125%;font-weight:800;font-size:40px;letter-spacing:.02em;line-height:1.1;word-break:break-all}
+.red{color:var(--rd);font-family:var(--ar);font-stretch:125%;font-weight:800;font-size:14px;letter-spacing:.06em}
+.thumbout{width:120px;aspect-ratio:2/3;opacity:.55;background:var(--g2);overflow:hidden}
+.sbar{display:flex;align-items:center;gap:8px;margin:12px 16px 16px;border-bottom:1.5px solid var(--ink)}
+.sbar input{flex:1;height:48px;border:0;font-size:17px;outline:none;background:transparent;min-width:0}
+.sbar input::-webkit-search-cancel-button{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px}
+.chip{min-height:40px;padding:0 14px;border:1px solid var(--l4);font-size:13.5px;display:flex;align-items:center}
+.lab{padding:16px 16px 8px;font-size:12.5px;font-weight:600;color:var(--mu);letter-spacing:.03em}
+.lrow{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--l3);min-height:72px}
+.lrow time{width:42px;font-size:12.5px;color:var(--mu);flex:none;font-variant-numeric:tabular-nums}
+.lrow .th{width:52px;flex:none}
+.lrow .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.lrow .tx b{font-size:13.5px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.lrow .tx span{font-size:12px;color:var(--gr)}
+.lrow .tx span.out{color:var(--mu)}
+.go{height:40px;padding:0 14px;flex:none;background:var(--ink);color:#fff;display:flex;align-items:center;font-size:13px;font-weight:600}
+.go.out{background:#fff;color:var(--mu);border:1px solid var(--l1)}
+.livehead{background:var(--ink);color:#fff;padding:22px 16px 20px;display:flex;flex-direction:column;gap:8px}
+.livehead .big{font-family:var(--ar);font-stretch:125%;font-weight:800;font-size:30px;display:flex;align-items:center;gap:10px}
+.livehead p{font-size:13px;opacity:.8}
+.livehead .btn{border-color:#fff;background:transparent;color:#fff;min-height:44px}
+.empty{padding:28px 16px;color:var(--mu2);font-size:14px}
+.mtop{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 6px;border-bottom:1px solid var(--l3)}
+.mitem{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:6px 16px;border-bottom:1px solid var(--l3);font-size:15px}
+.mitem small{color:var(--mu);font-size:12.5px;letter-spacing:.03em}
+.msearch{display:flex;align-items:center;gap:10px;margin:16px;height:48px;padding:0 12px;border:1px solid var(--l4);color:var(--mu)}
+.mlive{display:flex;align-items:center;gap:10px;margin:0 16px 8px;min-height:52px;padding:8px 14px;background:var(--ink);color:#fff;font-weight:700}
+.mlive small{font-weight:400;opacity:.8;font-size:12px}
+.lang{display:flex;gap:8px;padding:8px 16px 32px;align-items:center}
+.lang button{height:44px;min-width:72px;border:1px solid var(--l4)}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:#fff;padding:12px 16px;font-size:13px;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+.sk{background:linear-gradient(90deg,var(--g2),var(--g1),var(--g2));background-size:200% 100%;animation:sk 1.2s infinite linear}
+@keyframes sk{to{background-position:-200% 0}}
+.skl{height:14px;margin:10px 12px 0;width:60%}
+@media (prefers-reduced-motion:reduce){.dot.on,.sk{animation:none}}
+@media (min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.ttl{font-size:36px}}
+@media (min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.pp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;padding:16px 16px 0}.hero{aspect-ratio:16/9}}
+</style>
+</head>
+<body>
+<div id="app"><noscript><p style="padding:24px 16px">សូមបើក JavaScript ដើម្បីមើលហាង · Please turn on JavaScript to see the shop. Telegram: @VHMENKH</p></noscript></div>
+<!--
+  OWNER TEXTS. Change only the text between quotes. Leave "" for "not set yet":
+  an empty text is not shown (questions then say "ask us in chat").
+  Do not type < or > inside these texts.
+-->
+<script type="application/json" id="shop-settings">
+{
+  "telegram": "VHMENKH",
+  "messenger": "vhmen.khofficial",
+  "facebook": "https://www.facebook.com/vhmen.khofficial",
+  "tiktok": "",
+  "live_time": "",
+  "address": "",
+  "phone": "",
+  "reply_hours": "",
+  "delivery_km": "",
+  "delivery_en": "",
+  "payment_km": "",
+  "payment_en": "",
+  "exchange_km": "",
+  "exchange_en": "",
+  "weight_bands": [[50, 60], [60, 70], [70, 80], [80, 90]],
+  "stock_max_age_hours": 72
+}
+</script>
+<script>
+"use strict";
+(function () {
+// ============================================================================
+// VHM Shop: public storefront, read-only. One file, no build step.
+// Reads ONLY public documents:
+//   catalog      shop_public/catalog_meta + shop_public/catalog (codes the shop chose to show)
+//   stock        shop_public/stock (sizes in stock + weight guides of those codes; no counts)
+//   live         shop_public/live (codes of the last two lives)
+//   The shop keeps all four up to date; the page reads nothing else.
+// No sign-in, no Firebase SDK, no writes, nothing about the customer leaves the phone.
+// Every value is shown as text (textContent), never as HTML.
+// ============================================================================
+
+const SRC = {
+  data: "https://firestore.googleapis.com/v1/projects/vhm-data/databases/(default)/documents/",
+  dataKey: "AIzaSyDxF04KvMQUg7kEQw4fFA4U_hiSoMyrUjs",
+  photo: "https://firebasestorage.googleapis.com/v0/b/vhm-data.firebasestorage.app/o/products%2F",
+  resize: "https://wsrv.nl/?url=",
+  fonts: "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Kantumruy+Pro:wght@400;600;700&display=swap",
+};
+const SCHEMA = "vhm-shop-catalog", VERSION = 1;
+const LS = { cat: "vhmshop_catalog_v1", stock: "vhmshop_stock_v2", lang: "vhmshop_lang", weight: "vhmshop_weight", band: "vhmshop_band" };
+const OLD_LS = ["vhmshop_stock_v1", "vhmshop_guides_v1"];   // earlier test builds: removed from the phone
+const STOCK_CHECK_MS = 5 * 60 * 1000, CATALOG_CHECK_MS = 30 * 60 * 1000;
+const LIVE_MAX_AGE_MS = 2 * 60 * 1000, LIVE_POLL_MS = 60 * 1000, LIVE_NOW_MS = 4 * 3600 * 1000, FETCH_TIMEOUT_MS = 15000;
+const DEFAULTS = {
+  telegram: "VHMENKH", messenger: "vhmen.khofficial", facebook: "https://www.facebook.com/vhmen.khofficial", tiktok: "",
+  live_time: "", address: "", phone: "", reply_hours: "", delivery_km: "", delivery_en: "", payment_km: "", payment_en: "",
+  exchange_km: "", exchange_en: "", weight_bands: [[50, 60], [60, 70], [70, 80], [80, 90]], stock_max_age_hours: 72,
+};
+
+// ---------------------------------------------------------------- small helpers
+const normCode = s => String(s == null ? "" : s).replace(/[\u200B\u200C\u200D\u2060\uFEFF\u00AD]/g, "").trim().toUpperCase();
+const normName = s => String(s || "").replace(/[\u200B\u200C\u200D\u2060\uFEFF\u00AD]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+const natural = (a, b) => a.localeCompare(b, "en", { numeric: true });
+const SIZE_ORDER = ["XXS", "XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "F", "FS", "FREE", "FREESIZE"];
+const normSize = s => { s = String(s || "").trim().toUpperCase(); return s === "XXL" ? "2XL" : s === "XXXL" ? "3XL" : s; };
+const sizeRank = s => { const i = SIZE_ORDER.indexOf(s); return i >= 0 ? i : /^\d+$/.test(s) ? 100 + Number(s) : 500; };
+const clampW = w => Math.max(30, Math.min(150, Math.round(Number(w) || 65)));
+const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/, CODE_RE = /^[A-Z0-9][A-Z0-9 ._\/+#-]{0,31}$/, HEX6 = /^#[0-9a-f]{6}$/i;
+const isPhoto = u => typeof u === "string" && u.length <= 600 && u.startsWith(SRC.photo) && !/["'<>\s\\]/.test(u);
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* full or private mode: works without */ } },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+};
+
+function safeUrl(v, hosts) {
+  try { const u = new URL(v); return u.protocol === "https:" && hosts.includes(u.hostname) && !u.username && !u.password; }
+  catch (e) { return false; }
+}
+
+// Owner texts from the JSON block above. Anything missing or wrong → the built-in default.
+function readSettings(raw) {
+  const c = JSON.parse(JSON.stringify(DEFAULTS));
+  let o = {};
+  try { o = typeof raw === "string" ? JSON.parse(raw) : (raw || {}); } catch (e) { console.warn("shop settings are not valid JSON; using defaults"); }
+  if (!o || typeof o !== "object" || Array.isArray(o)) o = {};
+  const text = v => String(v).replace(/[\u0000-\u0008\u000B-\u001F\u007F<>]/g, "").trim().slice(0, 500);
+  const check = {
+    telegram: v => v === "" || /^[A-Za-z0-9_]{5,32}$/.test(v),
+    messenger: v => v === "" || /^[A-Za-z0-9.]{1,80}$/.test(v),
+    facebook: v => v === "" || safeUrl(v, ["facebook.com", "www.facebook.com", "m.facebook.com"]),
+    tiktok: v => v === "" || safeUrl(v, ["tiktok.com", "www.tiktok.com"]),
+  };
+  for (const k of Object.keys(DEFAULTS)) {
+    if (!(k in o)) continue;
+    const v = o[k];
+    if (k in check) { if (typeof v === "string" && check[k](v.trim())) c[k] = v.trim(); else console.warn("shop settings: " + k + " is not valid; using default"); }
+    else if (k === "stock_max_age_hours") { if (typeof v === "number" && v >= 1 && v <= 720) c[k] = v; }
+    else if (k === "weight_bands") {
+      if (Array.isArray(v) && v.length >= 1 && v.length <= 8 && v.every(b => Array.isArray(b) && b.length === 2 && b.every(Number.isFinite) && b[0] >= 20 && b[1] > b[0] && b[1] <= 200)) c[k] = v;
+    }
+    else if (typeof v === "string") c[k] = text(v);
+  }
+  return c;
+}
+
+// Firestore REST value → plain value
+function plain(v) {
+  if (!v || typeof v !== "object") return v;
+  if ("stringValue" in v) return v.stringValue;
+  if ("integerValue" in v) return Number(v.integerValue);
+  if ("doubleValue" in v) return v.doubleValue;
+  if ("booleanValue" in v) return v.booleanValue;
+  if ("timestampValue" in v) return v.timestampValue;
+  if ("nullValue" in v) return null;
+  if ("arrayValue" in v) return (v.arrayValue.values || []).map(plain);
+  if ("mapValue" in v) { const o = {}; for (const [k, x] of Object.entries(v.mapValue.fields || {})) o[k] = plain(x); return o; }
+  return null;
+}
+
+// One public document. null = it does not exist. GET only.
+async function fetchDoc(base, key, path, fields) {
+  const ctl = typeof AbortController === "function" ? new AbortController() : null;
+  const timer = ctl ? setTimeout(() => ctl.abort(), FETCH_TIMEOUT_MS) : 0;
+  try {
+    const mask = (fields || []).map(f => "&mask.fieldPaths=" + encodeURIComponent(f)).join("");
+    const r = await fetch(base + path + "?key=" + key + mask, { method: "GET", credentials: "omit", signal: ctl ? ctl.signal : undefined });
+    if (r.status === 404) return null;
+    if (!r.ok) throw new Error(path + ": HTTP " + r.status);
+    const j = await r.json(), out = {};
+    for (const [k, v] of Object.entries((j && j.fields) || {})) out[k] = plain(v);
+    return out;
+  } finally { if (timer) clearTimeout(timer); }
+}
+
+// ---------------------------------------------------------------- gzip + SHA-256 (plain JS, works on old phones too)
+function b64ToBytes(b64) {
+  const bin = atob(String(b64).replace(/\s+/g, "")), u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  return u8;
+}
+const LBASE = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258];
+const LEXT = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];
+const DBASE = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577];
+const DEXT = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13];
+const CLORDER = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
+// RFC 1951 inflate (after zlib's puff.c): used only when the phone has no DecompressionStream
+function inflateRaw(src) {
+  let pos = 0, bitbuf = 0, bitcnt = 0, out = new Uint8Array(Math.max(1024, src.length * 4)), n = 0;
+  const fail = m => { throw new Error("inflate: " + m); };
+  const put = b => { if (n === out.length) { const o = new Uint8Array(out.length * 2); o.set(out); out = o; } out[n++] = b; };
+  const bits = k => {
+    while (bitcnt < k) { if (pos >= src.length) fail("truncated"); bitbuf |= src[pos++] << bitcnt; bitcnt += 8; }
+    const v = bitbuf & ((1 << k) - 1); bitbuf >>>= k; bitcnt -= k; return v;
+  };
+  const build = (lengths, num) => {
+    const count = new Uint16Array(16), offs = new Uint16Array(16), symbol = new Uint16Array(num);
+    for (let i = 0; i < num; i++) count[lengths[i]]++;
+    count[0] = 0;
+    for (let i = 1; i < 16; i++) offs[i] = offs[i - 1] + count[i - 1];
+    for (let i = 0; i < num; i++) if (lengths[i]) symbol[offs[lengths[i]]++] = i;
+    return { count, symbol };
+  };
+  const decode = hf => {
+    let code = 0, first = 0, index = 0;
+    for (let len = 1; len < 16; len++) {
+      code |= bits(1);
+      const c = hf.count[len];
+      if (code - c < first) return hf.symbol[index + (code - first)];
+      index += c; first += c; first <<= 1; code <<= 1;
+    }
+    return fail("bad code");
+  };
+  const codes = (lc, dc) => {
+    for (;;) {
+      let sym = decode(lc);
+      if (sym < 256) put(sym);
+      else if (sym === 256) return;
+      else {
+        sym -= 257; if (sym >= 29) fail("bad length");
+        const len = LBASE[sym] + bits(LEXT[sym]);
+        const ds = decode(dc); if (ds >= 30) fail("bad distance");
+        const dist = DBASE[ds] + bits(DEXT[ds]);
+        if (dist > n) fail("distance too far");
+        for (let i = 0; i < len; i++) put(out[n - dist]);
+      }
+    }
+  };
+  let fixedL = null, fixedD = null, last;
+  do {
+    last = bits(1);
+    const type = bits(2);
+    if (type === 0) {
+      bitbuf = 0; bitcnt = 0;
+      if (pos + 4 > src.length) fail("truncated");
+      const len = src[pos] | (src[pos + 1] << 8), nlen = src[pos + 2] | (src[pos + 3] << 8); pos += 4;
+      if (len !== (~nlen & 0xffff)) fail("bad stored block");
+      if (pos + len > src.length) fail("truncated");
+      for (let i = 0; i < len; i++) put(src[pos++]);
+    } else if (type === 1) {
+      if (!fixedL) {
+        const l = new Uint8Array(288);
+        for (let i = 0; i < 288; i++) l[i] = i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8;
+        fixedL = build(l, 288); fixedD = build(new Uint8Array(30).fill(5), 30);
+      }
+      codes(fixedL, fixedD);
+    } else if (type === 2) {
+      const nlen = bits(5) + 257, ndist = bits(5) + 1, ncode = bits(4) + 4;
+      if (nlen > 286 || ndist > 30) fail("bad counts");
+      const lengths = new Uint8Array(320);
+      for (let i = 0; i < ncode; i++) lengths[CLORDER[i]] = bits(3);
+      const lencode = build(lengths, 19);
+      let idx = 0;
+      while (idx < nlen + ndist) {
+        const sym = decode(lencode);
+        if (sym < 16) lengths[idx++] = sym;
+        else {
+          let len = 0, rep;
+          if (sym === 16) { if (!idx) fail("repeat with no length"); len = lengths[idx - 1]; rep = 3 + bits(2); }
+          else if (sym === 17) rep = 3 + bits(3);
+          else rep = 11 + bits(7);
+          if (idx + rep > nlen + ndist) fail("too many lengths");
+          while (rep--) lengths[idx++] = len;
+        }
+      }
+      if (!lengths[256]) fail("no end code");
+      codes(build(lengths.subarray(0, nlen), nlen), build(lengths.subarray(nlen, nlen + ndist), ndist));
+    } else fail("bad block type");
+  } while (!last);
+  return out.subarray(0, n);
+}
+function gunzipBytes(u8) {
+  if (u8.length < 18 || u8[0] !== 0x1f || u8[1] !== 0x8b || u8[2] !== 8) throw new Error("gzip: bad header");
+  const flg = u8[3]; let p = 10;
+  if (flg & 4) p += 2 + (u8[p] | (u8[p + 1] << 8));
+  if (flg & 8) { while (p < u8.length && u8[p]) p++; p++; }
+  if (flg & 16) { while (p < u8.length && u8[p]) p++; p++; }
+  if (flg & 2) p += 2;
+  const out = inflateRaw(u8.subarray(p, u8.length - 8));
+  const isize = (u8[u8.length - 4] | (u8[u8.length - 3] << 8) | (u8[u8.length - 2] << 16) | (u8[u8.length - 1] << 24)) >>> 0;
+  if (isize !== (out.length >>> 0)) throw new Error("gzip: size does not match");
+  return out;
+}
+async function gunzipText(b64) {
+  const u8 = b64ToBytes(b64);
+  if (typeof DecompressionStream === "function" && typeof Response === "function" && typeof Blob === "function") {
+    try { return await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream("gzip"))).text(); }
+    catch (e) { /* fall through to the plain-JS version */ }
+  }
+  return new TextDecoder("utf-8").decode(gunzipBytes(u8));
+}
+const K256 = [0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2];
+function sha256Hex(str) {
+  const msg = new TextEncoder().encode(str), len = msg.length, total = ((len + 9 + 63) >> 6) << 6;
+  const buf = new Uint8Array(total); buf.set(msg); buf[len] = 0x80;
+  const dv = new DataView(buf.buffer);
+  dv.setUint32(total - 8, Math.floor(len / 0x20000000)); dv.setUint32(total - 4, (len * 8) >>> 0);
+  const H = new Uint32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]), W = new Uint32Array(64);
+  const r = (x, k) => (x >>> k) | (x << (32 - k));
+  for (let off = 0; off < total; off += 64) {
+    for (let i = 0; i < 16; i++) W[i] = dv.getUint32(off + i * 4);
+    for (let i = 16; i < 64; i++) W[i] = (W[i - 16] + (r(W[i - 15], 7) ^ r(W[i - 15], 18) ^ (W[i - 15] >>> 3)) + W[i - 7] + (r(W[i - 2], 17) ^ r(W[i - 2], 19) ^ (W[i - 2] >>> 10))) >>> 0;
+    let a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], hh = H[7];
+    for (let i = 0; i < 64; i++) {
+      const t1 = (hh + (r(e, 6) ^ r(e, 11) ^ r(e, 25)) + ((e & f) ^ (~e & g)) + K256[i] + W[i]) >>> 0;
+      const t2 = ((r(a, 2) ^ r(a, 13) ^ r(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) >>> 0;
+      hh = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    }
+    H[0] += a; H[1] += b; H[2] += c; H[3] += d; H[4] += e; H[5] += f; H[6] += g; H[7] += hh;
+  }
+  return Array.from(H, v => v.toString(16).padStart(8, "0")).join("");
+}
+
+// ---------------------------------------------------------------- the published catalog
+const contentJson = cat => JSON.stringify({ schema: cat.schema, version: cat.version, categories: cat.categories, products: cat.products });
+
+// Same checks the shop runs before Publish. Anything odd → the whole catalog is refused
+// (the phone keeps the last good one it had).
+function checkCatalog(cat) {
+  const bad = m => { throw new Error("catalog: " + m); };
+  const str = (v, max) => typeof v === "string" && v.length <= max;
+  if (!cat || typeof cat !== "object" || cat.schema !== SCHEMA || cat.version !== VERSION) bad("wrong schema");
+  if (!Array.isArray(cat.categories) || !cat.products || typeof cat.products !== "object" || Array.isArray(cat.products)) bad("wrong shape");
+  for (const [code, p] of Object.entries(cat.products)) {
+    if (!p || typeof p !== "object" || p.code !== code || !CODE_RE.test(code)) bad("bad code " + code);
+    if (!str(p.name, 80) || !p.name || !str(p.km, 80) || !str(p.price, 24) || typeof p.price_from !== "boolean") bad("bad text in " + code);
+    if (!Array.isArray(p.photos) || !p.photos.length || p.photos.length > 8 || !p.photos.every(isPhoto)) bad("bad photos in " + code);
+    if (!Array.isArray(p.colours) || !p.colours.every(c => c && str(c.name, 30) && c.name && (c.hex === "" || HEX6.test(c.hex)))) bad("bad colours in " + code);
+    if (!Array.isArray(p.categories) || !p.categories.every(x => typeof x === "string")) bad("bad categories in " + code);
+    if (!Array.isArray(p.stock_keys) || !p.stock_keys.length || !p.stock_keys.every(k => typeof k === "string" && CODE_RE.test(k))) bad("bad stock keys in " + code);
+    if (!str(p.updated, 40)) bad("bad time in " + code);
+  }
+  const ids = new Set(), slugs = new Set();
+  for (const c of cat.categories) {
+    if (!c || typeof c !== "object" || !str(c.id, 64) || !c.id || ids.has(c.id)) bad("bad category id");
+    ids.add(c.id);
+    if (!SLUG_RE.test(c.slug || "") || !Array.isArray(c.old_slugs) || !c.old_slugs.every(s => typeof s === "string" && SLUG_RE.test(s))) bad("bad link name in " + c.id);
+    for (const s of [c.slug].concat(c.old_slugs)) { if (slugs.has(s)) bad("link name used twice: " + s); slugs.add(s); }
+    if (!str(c.km, 60) || !c.km || !str(c.en, 60) || !(c.cover === "" || isPhoto(c.cover)) || typeof c.show_home !== "boolean" || !Number.isInteger(c.order) || ["newest", "manual", "stock"].indexOf(c.sort) < 0) bad("bad category " + c.id);
+    if (!Array.isArray(c.codes) || !c.codes.every(x => typeof x === "string" && Object.prototype.hasOwnProperty.call(cat.products, x))) bad("bad codes in " + c.id);
+  }
+  return cat;
+}
+async function decodeCatalogDoc(doc) {
+  if (!doc || typeof doc.data !== "string" || typeof doc.hash !== "string") throw new Error("catalog: no data");
+  const text = await gunzipText(doc.data);
+  const cat = checkCatalog(JSON.parse(text));
+  if (sha256Hex(contentJson(cat)) !== doc.hash) throw new Error("catalog: hash does not match");
+  if (Object.keys(cat.products).length !== Number(doc.count)) throw new Error("catalog: count does not match");
+  return { cat, text };
+}
+
+// ---------------------------------------------------------------- stock (sizes only)
+// shop_public/stock data: { v: 1, stock_at, stock: { CODE: { few, rows: [[colour, size, 1|0], …] } } | null,
+//                          guides_at, guides: { CODE: { SIZE: "60-70" } } }
+// 1 = in stock, 0 = sold out. There are no counts in it. stock null = no stock known yet.
+function indexStock(body) {
+  if (!body || typeof body !== "object" || Array.isArray(body) || body.v !== 1) throw new Error("stock: unexpected file");
+  if (body.stock === null) return null;
+  if (!body.stock || typeof body.stock !== "object" || Array.isArray(body.stock)) throw new Error("stock: not a map");
+  const byCode = new Map();
+  for (const [code, e] of Object.entries(body.stock)) {
+    if (!e || typeof e !== "object" || !Array.isArray(e.rows)) continue;
+    const rows = [];
+    for (const r of e.rows) {
+      if (!Array.isArray(r)) continue;
+      rows.push({ colour: String(r[0] == null ? "" : r[0]).trim().slice(0, 40), size: normSize(String(r[1] == null ? "" : r[1]).slice(0, 12)), qty: r[2] === 1 ? 1 : 0 });
+    }
+    byCode.set(normCode(code), { few: e.few === true, rows });
+  }
+  return byCode;
+}
+// one code: total = how many colour + size choices are in stock (no piece counts exist)
+function summarize(entry) {
+  const rows = entry && Array.isArray(entry.rows) ? entry.rows : [];
+  const sizes = new Map(); let total = 0;
+  for (const r of rows) { total += r.qty; if (r.size) sizes.set(r.size, (sizes.get(r.size) || 0) + r.qty); }
+  return { rows, total, soldOut: total <= 0, few: total > 0 && !!(entry && entry.few), sizes: [...sizes].sort((a, b) => sizeRank(a[0]) - sizeRank(b[0])) };
+}
+// A feed that says EVERY published code is sold out is far more likely broken than true:
+// then the site shows everything as "stock not confirmed" instead of an empty shop.
+function looksLikeSellout(infos) { return infos.length >= 3 && infos.every(i => i.soldOut); }
+
+// ---------------------------------------------------------------- weight → size
+function parseRange(v) {
+  const m = /(\d{2,3})\s*(?:kg)?\s*[-–—~]\s*(\d{2,3})/i.exec(String(v || ""));
+  if (!m) return null;
+  const min = Number(m[1]), max = Number(m[2]);
+  return min > 0 && max > min && max <= 300 ? { min, max } : null;
+}
+function parseGuides(guides) {
+  const map = new Map();
+  if (!guides || typeof guides !== "object" || Array.isArray(guides)) return map;
+  for (const [code, weights] of Object.entries(guides)) {
+    if (!weights || typeof weights !== "object") continue;
+    const ranges = new Map();
+    for (const [sz, v] of Object.entries(weights)) { const r = parseRange(v); if (r) ranges.set(normSize(sz), r); }
+    if (ranges.size) map.set(normCode(code), ranges);
+  }
+  return map;
+}
+// the size whose weight range holds w (or the closest one within 3 kg)
+function guideFit(ranges, w) {
+  if (!ranges || !Number.isFinite(w)) return null;
+  const list = [...ranges].map(([size, r]) => ({ size, min: r.min, max: r.max })).sort((a, b) => a.min - b.min || sizeRank(a.size) - sizeRank(b.size));
+  const hit = list.find(r => w >= r.min && w < r.max) || list.find(r => w === r.max);
+  if (hit) return hit.size;
+  let best = null, gap = 3.001;
+  for (const r of list) { const d = w < r.min ? r.min - w : w - r.max; if (d < gap) { gap = d; best = r; } }
+  return best ? best.size : null;
+}
+// General table = the middle value of every code's own chart (sizes need 3+ codes)
+function generalTable(map, pants) {
+  const per = new Map();
+  for (const ranges of map.values()) for (const [size, r] of ranges) {
+    if (/^\d+$/.test(size) !== pants) continue;
+    if (!per.has(size)) per.set(size, { mins: [], maxs: [] });
+    per.get(size).mins.push(r.min); per.get(size).maxs.push(r.max);
+  }
+  const med = a => { const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2); };
+  return [...per].filter(([, v]) => v.mins.length >= 3).map(([size, v]) => ({ size, min: med(v.mins), max: med(v.maxs), n: v.mins.length }))
+    .filter(r => r.max > r.min).sort((a, b) => sizeRank(a.size) - sizeRank(b.size));
+}
+
+// ---------------------------------------------------------------- codes shown on live
+// shop_public/live data: { v: 1, runs: [{ start, end, items: [{ code, at }] }] }, newest live first, at most 2
+function parseLiveFeed(text) {
+  const d = typeof text === "string" ? JSON.parse(text) : text;
+  if (!d || d.v !== 1 || !Array.isArray(d.runs)) throw new Error("live: unexpected file");
+  return d.runs.slice(0, 2).filter(r => r && Array.isArray(r.items) && Date.parse(r.end)).map(r => ({
+    start: Date.parse(r.start) ? String(r.start) : "", end: String(r.end),
+    items: r.items.filter(i => i && typeof i.code === "string" && Date.parse(i.at)).map(i => ({ code: i.code, at: String(i.at) })),
+  }));
+}
+// the newest live is "now" until 4 hours after its last code; then it is the last live
+const liveIsNow = r => !!r && Date.now() - Date.parse(r.end) < LIVE_NOW_MS;
+const nowRun = runs => liveIsNow(runs[0]) ? runs[0] : null;
+const lastRun = runs => (liveIsNow(runs[0]) ? runs[1] : runs[0]) || null;
+function findIn(byCode, code) {
+  const c = normCode(code);
+  if (byCode.has(c)) return byCode.get(c);
+  const m = /^([A-Z]+)(\d{2})$/.exec(c);
+  return m && +m[2] >= 26 && +m[2] <= 46 && byCode.has(m[1]) ? byCode.get(m[1]) : null;
+}
+// published codes only, each once, newest first
+function liveProducts(byCode, items) {
+  const seen = new Set(), out = [];
+  for (const it of items.slice().sort((a, b) => Date.parse(b.at) - Date.parse(a.at))) {
+    const p = findIn(byCode, it.code);
+    if (p && !seen.has(p.code)) { seen.add(p.code); out.push({ p, at: it.at }); }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- search
+function searchProducts(list, q, catsById) {
+  const raw = String(q || "").trim().slice(0, 40);
+  if (!raw) return [];
+  const code = normCode(raw).replace(/\s+/g, ""), low = raw.toLowerCase();
+  const exact = [], prefix = [], text = [];
+  for (const p of list) {
+    const pc = p.code.replace(/\s+/g, "");
+    if (pc === code) exact.push(p);
+    else if (code && pc.startsWith(code)) prefix.push(p);
+    else if (p.name.toLowerCase().includes(low) || p.km.toLowerCase().includes(low) ||
+      p.categories.some(id => { const c = catsById.get(id); return c && (c.km.toLowerCase().includes(low) || c.en.toLowerCase().includes(low)); })) text.push(p);
+  }
+  if (!exact.length) { const m = /^([A-Z]+)(\d{2})$/.exec(code); const p = m && list.find(x => x.code === m[1]); if (p && !prefix.includes(p) && !text.includes(p)) exact.push(p); }
+  prefix.sort((a, b) => natural(a.code, b.code));
+  return exact.concat(prefix, text);
+}
+
+// ---------------------------------------------------------------- chat message (Khmer, the team's style)
+function chatText(o, base) {
+  const L = ["សួស្តីបង ខ្ញុំចង់សួរ/កុម្ម៉ង់"];
+  if (o.code) L.push("កូដ: " + o.code);
+  const cs = [o.colour ? "ពណ៌: " + o.colour : "", o.size ? "សាយ: " + o.size : ""].filter(Boolean);
+  if (cs.length) L.push(cs.join(" · "));
+  if (o.ask) L.push(o.ask);
+  if (o.code) L.push("លីង: " + base + "?c=" + encodeURIComponent(o.code));
+  return L.join("\n");
+}
+
+// ============================================================================ page
+const S = {
+  cfg: DEFAULTS, lang: "km", route: null, routeKey: "", title: "",
+  cat: null, catHash: "", catState: "loading", byCode: new Map(), cats: [], catById: new Map(), slugs: new Map(), all: [],
+  stock: { state: "loading", hash: "", at: "", idx: null, checkedAt: 0, loading: null }, stockWaitOver: false,
+  infoKey: "", info: new Map(), selloutKey: "", sellout: false,
+  guides: { state: "loading", map: null },
+  live: { runs: [], at: 0, nowAt: 0, err: "", loading: null }, livePoll: 0, liveTab: -1,
+  weight: 65, band: -1, finder: false, q: "", pick: { code: "", colour: "", size: "" },
+};
+let app = null, toastEl = null;
+const EN = () => S.lang === "en";
+const t = (km, en) => EN() ? en : km;                       // one language
+const tb = (km, en) => EN() ? en : km + " · " + en;         // Khmer · English
+const pageBase = () => location.origin + location.pathname;
+const link = q => location.pathname + q;
+
+// ---- DOM (text only)
+function h(tag, props) {
+  const el = document.createElement(tag);
+  if (props) for (const k of Object.keys(props)) {
+    const v = props[k];
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k.slice(0, 2) === "on") el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? "" : String(v));
+  }
+  for (let i = 2; i < arguments.length; i++) add(el, arguments[i]);
+  return el;
+}
+function add(el, kid) {
+  if (kid == null || kid === false || kid === "") return;
+  if (Array.isArray(kid)) { kid.forEach(k => add(el, k)); return; }
+  el.append(kid instanceof Node ? kid : String(kid));
+}
+const ICONS = {
+  menu: "M4 8h16M4 16h16", search: "M18 11a7 7 0 1 1-14 0a7 7 0 1 1 14 0M20 20l-3.5-3.5",
+  chat: "M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z", chev: "M9 6l6 6-6 6", back: "M15 6l-6 6 6 6",
+  close: "M6 6l12 12M18 6L6 18", share: "M12 4v11M7.5 8.5L12 4l4.5 4.5M5 13v7h14v-7", filter: "M4 7h16M7 12h10M10 17h4",
+};
+function icon(name, size) {
+  const NS = "http://www.w3.org/2000/svg", s = document.createElementNS(NS, "svg"), z = String(size || 22);
+  [["width", z], ["height", z], ["viewBox", "0 0 24 24"], ["fill", "none"], ["stroke", "currentColor"], ["stroke-width", "1.8"], ["stroke-linecap", "round"], ["stroke-linejoin", "round"], ["aria-hidden", "true"], ["focusable", "false"]].forEach(([k, v]) => s.setAttribute(k, v));
+  const p = document.createElementNS(NS, "path"); p.setAttribute("d", ICONS[name]); s.append(p);
+  return s;
+}
+const inLink = (href, props, ...kids) => h("a", Object.assign({ href, "data-in": "" }, props || {}), kids);
+const extLink = (href, props, ...kids) => h("a", Object.assign({ href, target: "_blank", rel: "noopener noreferrer" }, props || {}), kids);
+function photo(url, w, alt, eager) {
+  if (!isPhoto(url)) return null;
+  const img = h("img", { src: SRC.resize ? SRC.resize + encodeURIComponent(url) + "&w=" + w + "&output=webp&q=75" : url, alt: alt || "", loading: eager ? "eager" : "lazy", decoding: "async", referrerpolicy: "no-referrer", fetchpriority: eager ? "high" : null });
+  img.addEventListener("error", () => { if (img.getAttribute("data-orig") !== "1") { img.setAttribute("data-orig", "1"); img.src = url; } });
+  return img;
+}
+function toast(msg) {
+  if (!toastEl) return;
+  toastEl.textContent = msg; toastEl.classList.add("show");
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => toastEl.classList.remove("show"), 3500);
+}
+function copyText(text) {
+  try { if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).catch(() => legacyCopy(text)); return; } } catch (e) {}
+  legacyCopy(text);
+}
+function legacyCopy(text) {
+  const ta = h("textarea", { readonly: true, "aria-hidden": "true" });
+  ta.value = text; ta.style.position = "fixed"; ta.style.top = "0"; ta.style.opacity = "0";
+  document.body.append(ta); ta.select();
+  try { document.execCommand("copy"); } catch (e) {}
+  ta.remove();
+}
+
+// ---- chat buttons. Telegram types the message itself; Messenger can't, so it is copied first.
+const tgHref = text => "https://t.me/" + S.cfg.telegram + (text ? "?text=" + encodeURIComponent(text) : "");
+function chatButtons(getText, labels) {
+  labels = labels || {};
+  const tg = S.cfg.telegram ? extLink(tgHref(getText()), { class: "btn dark", onclick: e => { const x = getText(); e.currentTarget.href = tgHref(x); copyText(x); } }, labels.tg || "ឆាតតាម TELEGRAM") : null;
+  const ms = S.cfg.messenger ? extLink("https://m.me/" + S.cfg.messenger, { class: "btn line", onclick: () => { copyText(getText()); toast(tb("បានចម្លងសារ: បិទភ្ជាប់ (paste) ហើយផ្ញើ", "Message copied: paste it and send")); } }, labels.ms || "ឆាតតាម MESSENGER") : null;
+  return [tg, ms].filter(Boolean);
+}
+
+// ---- stock state for this page
+function stockUsable() {
+  const st = S.stock;
+  if (!st.idx) return false;
+  const at = Date.parse(st.at);
+  if (!Number.isFinite(at) || Date.now() - at > S.cfg.stock_max_age_hours * 3600 * 1000) return false;
+  if (S.cat) {
+    const key = S.catHash + "|" + st.hash;
+    if (S.selloutKey !== key) { S.selloutKey = key; S.sellout = looksLikeSellout(S.all.map(p => summarize(st.idx.get(normCode(p.code))))); }
+    if (S.sellout) return false;
+  }
+  return true;
+}
+function info(p) {
+  if (!stockUsable()) return null;
+  const key = S.catHash + "|" + S.stock.hash;
+  if (S.infoKey !== key) { S.infoKey = key; S.info = new Map(); }
+  let v = S.info.get(p.code);
+  if (!v) { v = summarize(S.stock.idx.get(normCode(p.code))); S.info.set(p.code, v); }
+  return v;
+}
+const listed = p => { const i = info(p); return !i || !i.soldOut; };
+const stockPending = () => S.stock.state === "loading" && !S.stock.idx && !S.stockWaitOver;
+function whenText(iso) {
+  const d = new Date(iso); if (!Number.isFinite(d.getTime())) return "";
+  const hm = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  const today = new Date(), y = new Date(Date.now() - 864e5);
+  const same = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  if (same(d, today)) return t("ថ្ងៃនេះ ", "today ") + hm;
+  if (same(d, y)) return t("ម្សិលមិញ ", "yesterday ") + hm;
+  return d.getDate() + "/" + (d.getMonth() + 1) + " " + hm;
+}
+const hm = iso => { const d = new Date(iso); return Number.isFinite(d.getTime()) ? String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0") : ""; };
+const guideOf = p => S.guides.map ? S.guides.map.get(normCode(p.code)) || null : null;
+
+// ---- data loading (all GET; each failure keeps what the phone already had)
+async function loadCatalog() {
+  if (!S.cat) {
+    try {
+      const c = JSON.parse(store.get(LS.cat) || "null");
+      if (c && c.hash && c.text) { const cat = checkCatalog(JSON.parse(c.text)); if (sha256Hex(contentJson(cat)) === c.hash) setCatalog(cat, c.hash); else store.del(LS.cat); }
+    } catch (e) { store.del(LS.cat); }
+    if (S.cat) render();
+  }
+  try {
+    const meta = await fetchDoc(SRC.data, SRC.dataKey, "shop_public/catalog_meta");
+    if (!meta) { if (!S.cat) S.catState = "empty"; return; }
+    S.catCheckedAt = Date.now();
+    if (S.cat && meta.hash === S.catHash) { S.catState = "ok"; return; }
+    const doc = await fetchDoc(SRC.data, SRC.dataKey, "shop_public/catalog");
+    if (!doc) throw new Error("catalog missing");
+    const { cat, text } = await decodeCatalogDoc(doc);
+    setCatalog(cat, doc.hash);
+    store.set(LS.cat, JSON.stringify({ hash: doc.hash, text }));
+  } catch (e) {
+    console.warn("catalog not updated:", e.message);
+    if (!S.cat) S.catState = "error";
+  } finally { render(); }
+}
+function setCatalog(cat, hash) {
+  S.cat = cat; S.catHash = hash; S.catState = "ok";
+  S.byCode = new Map(Object.entries(cat.products));
+  S.cats = cat.categories.slice().sort((a, b) => a.order - b.order);
+  S.catById = new Map(S.cats.map(c => [c.id, c]));
+  S.slugs = new Map();
+  S.cats.forEach(c => [c.slug].concat(c.old_slugs).forEach(s => S.slugs.set(s, c)));
+  const seen = new Set(); S.all = [];
+  S.cats.forEach(c => c.codes.forEach(code => { if (!seen.has(code)) { seen.add(code); S.all.push(cat.products[code]); } }));
+}
+async function loadStock() {
+  const st = S.stock, g = S.guides;
+  if (st.loading) return st.loading;
+  if (!st.hash) {
+    try { const c = JSON.parse(store.get(LS.stock) || "null"); if (c && c.hash && c.text) { adoptStock(c.text, c.hash); render(); } }
+    catch (e) { store.del(LS.stock); }
+  }
+  st.loading = (async () => {
+    try {
+      const head = await fetchDoc(SRC.data, SRC.dataKey, "shop_public/stock", ["hash"]);   // tiny: only the hash
+      if (!head) { if (!st.hash) { st.state = "none"; g.state = "none"; } return; }
+      if (st.hash && head.hash === st.hash) return;
+      const doc = await fetchDoc(SRC.data, SRC.dataKey, "shop_public/stock");
+      if (!doc || typeof doc.data !== "string" || typeof doc.hash !== "string") throw new Error("stock data missing");
+      if (sha256Hex(doc.data) !== doc.hash) throw new Error("stock: hash does not match");
+      adoptStock(doc.data, doc.hash);
+      store.set(LS.stock, JSON.stringify({ hash: doc.hash, text: doc.data }));
+    } catch (e) {
+      console.warn("stock not updated:", e.message);
+      if (!st.hash) { st.state = "error"; g.state = "error"; }
+    } finally { st.checkedAt = Date.now(); st.loading = null; render(); }
+  })();
+  return st.loading;
+}
+// throws if the file is not what the shop writes (then the last good copy stays)
+function adoptStock(text, hash) {
+  const body = JSON.parse(text), idx = indexStock(body), map = parseGuides(body.guides);
+  const st = S.stock, g = S.guides;
+  st.idx = idx; st.at = idx ? String(body.stock_at || "") : ""; st.hash = hash; st.state = idx ? "ok" : "none";
+  g.map = map.size ? map : null; g.state = map.size ? "ok" : "none";
+}
+// the weight guides come with the stock file
+function wantGuides() { if (!S.stock.hash && !S.stock.loading && !S.stock.checkedAt) loadStock(); }
+function wantLive(nowOnly) {
+  const L = S.live;
+  if (L.loading) return;
+  if (nowOnly ? Date.now() - L.nowAt < LIVE_POLL_MS - 1000 : Date.now() - L.at < LIVE_MAX_AGE_MS) return;
+  L.loading = (async () => {
+    try {
+      const doc = await fetchDoc(SRC.data, SRC.dataKey, "shop_public/live");
+      L.runs = doc && typeof doc.data === "string" ? parseLiveFeed(doc.data) : [];
+      L.err = "";
+    } catch (e) { L.err = e.message; console.warn("live codes not updated:", e.message); }
+    finally { L.at = L.nowAt = Date.now(); L.loading = null; render(); }
+  })();
+}
+function liveNowList() {
+  const r = nowRun(S.live.runs);
+  const list = r ? liveProducts(S.byCode, r.items) : [];
+  return list.length ? list : null;
+}
+const lastLiveList = () => { const r = lastRun(S.live.runs); return r ? liveProducts(S.byCode, r.items) : []; };
+
+// ---- navigation: real links (?c=CODE, ?cat=slug, #search …) handled without reloading the page
+const SCREENS = ["search", "live", "help", "size", "menu"];
+function route() {
+  const u = new URL(location.href), c = u.searchParams.get("c"), cat = u.searchParams.get("cat"), hash = u.hash.slice(1);
+  if (c != null && normCode(c)) return { name: "product", code: normCode(c).slice(0, 32) };
+  if (cat != null) return { name: "list", slug: String(cat).trim().toLowerCase().slice(0, 60) };
+  if (SCREENS.indexOf(hash) >= 0) return { name: hash };
+  return { name: "home" };
+}
+const routeKeyOf = r => r.name + ":" + (r.code || r.slug || "");
+function go(href, replace) {
+  try { history.replaceState(Object.assign({}, history.state, { y: window.scrollY }), ""); } catch (e) {}
+  history[replace ? "replaceState" : "pushState"]({ y: 0, inApp: true }, "", href);
+  render({ y: 0 });
+}
+function onClick(e) {
+  const a = e.target.closest && e.target.closest("a[data-in]");
+  if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault(); go(a.getAttribute("href"));
+}
+function back() { if (history.state && history.state.inApp) history.back(); else go(link("")); }
+
+function render(opt) {
+  if (!app) return;
+  const r = route(), key = routeKeyOf(r), same = key === S.routeKey;
+  const y = same ? window.scrollY : (opt && opt.y) || 0;
+  const act = document.activeElement, fid = act && act.id, s0 = act && act.selectionStart, s1 = act && act.selectionEnd;
+  if (r.name !== "live" && S.livePoll) { clearInterval(S.livePoll); S.livePoll = 0; }
+  S.route = r; S.title = "";
+  const fresh = !same || S.lastKind !== "ok";        // first real drawing of this screen (not a loading placeholder)
+  let view;
+  S.kind = "ok";
+  try { view = viewFor(r, !fresh); } catch (e) { console.error(e); view = viewError(); }
+  S.lastKind = S.kind;
+  app.replaceChildren();
+  add(app, view);
+  S.routeKey = routeKeyOf(route());   // a renamed category link may have been corrected meanwhile
+  window.scrollTo(0, y);
+  if (fid) { const el = document.getElementById(fid); if (el && el !== document.activeElement) { el.focus({ preventScroll: true }); try { if (s0 != null) el.setSelectionRange(s0, s1); } catch (e) {} } }
+  document.title = (S.title ? S.title + " · " : "") + "VH MEN";
+}
+function viewFor(r, same) {
+  if (r.name === "help") return viewHelp();
+  if (r.name === "size") return viewSize();
+  if (r.name === "menu") return viewMenu();
+  if (!S.cat) return S.catState === "empty" ? viewClosed() : S.catState === "error" ? viewError() : viewLoading();
+  if (r.name === "product") return stockPending() ? viewLoading() : viewProduct(r.code);
+  if (r.name === "list") return stockPending() ? viewLoading() : viewList(r.slug);
+  if (r.name === "search") return viewSearch(same);
+  if (r.name === "live") return viewLive();
+  return viewHome();
+}
+
+// ---- pieces used on many screens
+function header() {
+  return h("header", { class: "top" },
+    h("div", null,
+      inLink(link("#menu"), { class: "ib", "aria-label": t("ម៉ឺនុយ", "Menu") }, icon("menu")),
+      inLink(link(""), { class: "wm", "aria-label": "VH MEN home" }, "VH MEN")),
+    h("div", null,
+      inLink(link("#search"), { class: "ib", "aria-label": t("ស្វែងរក", "Search") }, icon("search")),
+      S.cfg.telegram ? extLink(tgHref(chatText({}, pageBase())), { class: "ib", "aria-label": t("ឆាតតាម Telegram", "Chat with us on Telegram") }, icon("chat")) : null));
+}
+function backBar(title) {
+  return h("header", { class: "top" },
+    h("div", null, h("button", { type: "button", class: "ib", "aria-label": t("ត្រឡប់ក្រោយ", "Back"), onclick: back }, icon("back")), inLink(link(""), { class: "wm" }, "VH MEN")),
+    h("div", null, title ? null : inLink(link("#search"), { class: "ib", "aria-label": t("ស្វែងរក", "Search") }, icon("search")),
+      S.cfg.telegram ? extLink(tgHref(chatText({}, pageBase())), { class: "ib", "aria-label": t("ឆាតតាម Telegram", "Chat with us on Telegram") }, icon("chat")) : null));
+}
+function liveStrip() {
+  wantLive(false);
+  const now = liveNowList();
+  let text;
+  if (now) text = t("កំពុង LIVE ឥឡូវនេះ · ", "LIVE now · ") + now.length + t(" កូដ", " codes");
+  else if (S.cfg.live_time) text = "LIVE " + t("ថ្ងៃនេះ ម៉ោង ", "today at ") + S.cfg.live_time + " · Facebook & TikTok";
+  else if (lastLiveList().length) text = tb("កូដពី LIVE មុន", "Codes from the last live");
+  else return null;
+  return inLink(link("#live"), { class: "strip" }, h("span", { class: now ? "dot on" : "dot" }), h("span", null, text), h("span", { class: "chev" }, icon("chev", 16)));
+}
+function secHead(km, en, href, more) {
+  return h("div", { class: "sec" }, h("h2", null, EN() ? en : [km + " ", h("span", { class: "en" }, en)]), href ? inLink(href, { class: "more" }, more || t("ទាំងអស់", "See all")) : null);
+}
+function priceEl(p, cls) {
+  if (!p.price) return null;
+  return h("span", { class: cls || "pr" }, p.price_from ? h("small", null, t("ចាប់ពី ", "from ")) : null, p.price);
+}
+function swatches(p, max) {
+  if (!p.colours.length) return null;
+  const shown = p.colours.slice(0, max), sw = h("span", { class: "sw", "aria-label": p.colours.map(c => c.name).join(", ") });
+  shown.forEach(c => { const i = h("i", { title: c.name }); if (c.hex) i.style.backgroundColor = c.hex; sw.append(i); });
+  if (p.colours.length > max) sw.append(h("span", null, "+" + (p.colours.length - max)));
+  return sw;
+}
+function sizeLine(inf) {
+  if (!inf || !inf.sizes.length) return null;
+  return h("span", { class: "sz" }, inf.sizes.map(([s, q]) => q > 0 ? h("span", null, s) : h("s", { "aria-label": s + " " + t("អស់ស្តុក", "sold out") }, s)));
+}
+function fitLine(fit) {
+  if (!fit) return null;
+  if (fit.size) return h("span", { class: "fit" }, "✓ " + t("សាយ " + fit.size + " ត្រូវ", fit.size + " fits"));
+  return h("span", { class: "fit unk" }, t("សួរសាយក្នុង chat", "Ask the size in chat"));
+}
+function card(p, fit) {
+  const inf = info(p);
+  return inLink(link("?c=" + encodeURIComponent(p.code)), { class: "card" },
+    h("div", { class: "ph" }, photo(p.photos[0], 400, p.code + " " + p.name),
+      inf && inf.soldOut ? h("span", { class: "badge" }, tb("អស់ស្តុក", "SOLD OUT")) : inf && inf.few ? h("span", { class: "badge" }, tb("សល់តិច", "FEW LEFT")) : null),
+    h("div", { class: "cb" }, h("span", { class: "nm" }, p.code + " · " + p.name), priceEl(p), swatches(p, 4), sizeLine(inf), fitLine(fit)));
+}
+function mini(p) {
+  return inLink(link("?c=" + encodeURIComponent(p.code)), { class: "mini" },
+    h("div", { class: "ph" }, photo(p.photos[0], 300, p.code)), h("span", { class: "nm" }, p.code + " · " + p.name), priceEl(p));
+}
+function stockNote() {
+  if (stockUsable() || stockPending()) return null;
+  return h("p", { class: "note" }, tb("ស្តុកមិនទាន់បញ្ជាក់ សូមសួរក្នុង chat", "Stock not confirmed right now, ask us in chat"));
+}
+function askBlock() {
+  return h("section", { class: "ask" }, h("b", null, t("រកមិនឃើញ? សាកសួរក្រុមការងារយើងបាន", "Can't find it? Ask our team")), EN() ? null : h("span", { class: "mu" }, "Can't find it? Ask our team"),
+    h("div", { class: "btns two" }, chatButtons(() => chatText({}, pageBase()), { tg: "TELEGRAM", ms: "MESSENGER" })));
+}
+function howTo() {
+  const steps = [["ជ្រើសកូដ ពណ៌ និងសាយ", "Pick a code, colour and size"], ["ឆាតជាមួយ admin តាម Telegram ឬ Messenger", "Chat opens with the code already written"], ["ក្រុមការងារបញ្ជាក់ រួចបង់ប្រាក់", "Our team confirms, you pay and we deliver"]];
+  return [secHead("របៀបកុម្ម៉ង់", "HOW TO ORDER"), h("div", { class: "steps" }, steps.map((s, i) => h("div", { class: "stp" }, h("b", null, String(i + 1)), h("span", null, t(s[0], s[1]), EN() ? null : h("small", null, s[1])))))];
+}
+function scamLine() {
+  const tg = S.cfg.telegram ? "Telegram @" + S.cfg.telegram : "", fb = S.cfg.facebook ? "Facebook VH MEN" : "";
+  const who = [tg, fb].filter(Boolean).join(t(" ឬ ", " or "));
+  return h("p", { class: "scam" }, t("VH MEN ទទួលការបង់ប្រាក់តែក្នុង chat ជាមួយ " + who + " ផ្លូវការប៉ុណ្ណោះ។ យើងមិនដែលសុំឲ្យបង់ប្រាក់លើវេបសាយទេ។",
+    "VH MEN only takes payment in chat with our official " + who + ". We never ask for payment on a website."));
+}
+function footer() {
+  const addr = [S.cfg.address, S.cfg.phone].filter(Boolean).join(" · ");
+  return h("footer", null, h("span", { class: "wm" }, "VH MEN"),
+    h("nav", null, inLink(link("#help"), null, t("របៀបកុម្ម៉ង់", "How to order")), inLink(link("#size"), null, t("តារាងសាយ", "Size guide")),
+      inLink(link("#help"), null, t("ដឹកជញ្ជូន & បង់ប្រាក់", "Delivery & payment")), inLink(link("#live"), null, "LIVE")),
+    h("div", { class: "social" }, S.cfg.facebook ? extLink(S.cfg.facebook, null, "FACEBOOK") : null, S.cfg.tiktok ? extLink(S.cfg.tiktok, null, "TIKTOK") : null,
+      S.cfg.telegram ? extLink("https://t.me/" + S.cfg.telegram, null, "TELEGRAM") : null),
+    addr ? h("span", { class: "mu" }, addr) : null, scamLine());
+}
+
+// ---- screens
+function viewLoading() {
+  S.kind = "wait";
+  return [header(), h("div", { class: "grid", "aria-busy": "true", "aria-label": t("កំពុងផ្ទុក", "Loading") },
+    [0, 1, 2, 3].map(() => h("div", { class: "card" }, h("div", { class: "ph sk" }), h("div", { class: "sk skl" }), h("div", { class: "sk skl" }))))];
+}
+function viewClosed() {
+  S.kind = "wait";
+  S.title = t("ហាងនឹងបើកឆាប់ៗ", "Opening soon");
+  return [header(), h("section", { class: "msg" }, h("h1", null, t("ហាងនឹងបើកឆាប់ៗ", "The shop opens soon")), EN() ? null : h("p", null, "The shop opens soon."),
+    h("p", null, tb("សួរកូដ និងសាយក្នុង chat បាន", "You can ask about codes and sizes in chat")),
+    h("div", { class: "btns" }, chatButtons(() => chatText({}, pageBase())))), footer()];
+}
+function viewError() {
+  S.kind = "wait";
+  S.title = t("មិនអាចភ្ជាប់បាន", "Can't connect");
+  return [header(), h("section", { class: "msg" }, h("h1", null, t("មិនអាចភ្ជាប់បាន", "Can't connect")), EN() ? null : h("p", null, "Can't connect. Check the internet and try again."),
+    h("button", { type: "button", class: "btn dark", onclick: () => { S.catState = "loading"; render(); loadCatalog(); loadStock(); } }, tb("ព្យាយាមម្តងទៀត", "Try again")),
+    h("div", { class: "btns" }, chatButtons(() => chatText({}, pageBase()))))];
+}
+function visibleCodes(c) { return c.codes.map(x => S.byCode.get(x)).filter(listed); }
+function viewHome() {
+  const cats = S.cats.filter(c => visibleCodes(c).length), home = cats.filter(c => c.show_home);
+  const hero = home[0] || null, tiles = home.length ? home.slice(1) : cats;
+  const coverOf = c => c.cover || (visibleCodes(c)[0] || {}).photos[0];
+  const lastLive = lastLiveList().map(x => x.p).filter(listed).slice(0, 12);
+  return [liveStrip(), header(),
+    hero ? inLink(link("?cat=" + hero.slug), { class: "hero" }, photo(coverOf(hero), 1000, hero.km, true),
+      h("div", { class: "hero-t" }, h("b", null, EN() ? hero.en || hero.km : hero.km), !EN() && hero.en ? h("span", { class: "en" }, hero.en) : null,
+        h("span", { class: "btn dark" }, tb("មើលទាំងអស់", "SHOP NOW")))) : null,
+    tiles.length ? [secHead("ប្រភេទ", "CATEGORIES", link("?cat=all")), h("div", { class: "tiles" }, tiles.map(c => inLink(link("?cat=" + c.slug), { class: "tile" },
+      h("div", { class: "sq" }, photo(coverOf(c), 400, c.km)), h("span", null, EN() ? c.en || c.km : [c.km + " ", c.en ? h("small", null, c.en) : null]))))] : null,
+    !cats.length ? h("p", { class: "empty" }, tb("មិនទាន់មានកូដលើវេបសាយ សួរក្នុង chat បាន", "No codes on the site yet, ask us in chat")) : null,
+    lastLive.length ? [secHead("LIVE មុន", "LAST LIVE", link("#live")), h("div", { class: "row" }, lastLive.map(mini))] : null,
+    inLink(link("#size"), { class: "banner" }, h("span", null, h("b", null, t("មិនដឹងសាយ?", "Not sure of the size?")), tb("ដាក់ទម្ងន់ ក្រុមការងារប្រាប់សាយដែលត្រូវ", "Size by weight")), icon("chev")),
+    howTo(), footer()];
+}
+function viewList(slug) {
+  const cur = slug && S.slugs.get(slug) || null;
+  if (cur && slug !== cur.slug) history.replaceState(history.state, "", link("?cat=" + cur.slug));   // old link name → new one
+  const unknown = slug && slug !== "all" && !cur;
+  let list = (cur ? cur.codes.map(x => S.byCode.get(x)) : S.all).filter(listed);
+  if (cur && cur.sort === "stock" && stockUsable()) list = list.map((p, i) => [p, i]).sort((a, b) => info(b[0]).total - info(a[0]).total || a[1] - b[1]).map(x => x[0]);
+  const bands = S.cfg.weight_bands, band = S.band >= 0 && S.band < bands.length ? bands[S.band] : null;
+  let fits = null;
+  if (band) {
+    wantGuides();
+    if (S.guides.map) {
+      const w = (band[0] + band[1]) / 2;
+      fits = new Map();
+      list = list.filter(p => {
+        const g = guideOf(p);
+        if (!g) { fits.set(p.code, { size: "" }); return true; }
+        const size = guideFit(g, w), inf = info(p);
+        if (!size) return false;
+        if (inf && !inf.sizes.some(([s, q]) => s === size && q > 0)) return false;
+        fits.set(p.code, { size }); return true;
+      });
+    }
+  }
+  S.title = cur ? (EN() ? cur.en || cur.km : cur.km) : t("សម្លៀកបំពាក់បុរស", "Men's clothing");
+  const pickBand = i => { S.band = S.band === i ? -1 : i; try { sessionStorage.setItem(LS.band, String(S.band)); } catch (e) {} render(); };
+  return [liveStrip(), header(),
+    h("h1", { class: "ttl" }, EN() ? "MEN'S CLOTHING" : "សម្លៀកបំពាក់បុរស"), EN() ? null : h("div", { class: "ttl-en en" }, "MEN'S CLOTHING"),
+    h("nav", { class: "tabs", "aria-label": t("ប្រភេទ", "Categories") },
+      inLink(link("?cat=all"), { class: "tab", "aria-current": cur ? null : "page" }, tb("ទាំងអស់", "ALL")),
+      S.cats.filter(c => visibleCodes(c).length).map(c => inLink(link("?cat=" + c.slug), { class: "tab", "aria-current": cur === c ? "page" : null }, EN() ? c.en || c.km : c.km + (c.en ? " · " + c.en : "")))),
+    unknown ? h("p", { class: "note" }, tb("រកមិនឃើញប្រភេទនេះ បង្ហាញទាំងអស់", "Category not found, showing everything")) : null,
+    h("div", { class: "bar" }, h("span", { class: "count" }, list.length + " " + tb("កូដ", "codes")),
+      h("button", { type: "button", class: "fbtn", "aria-expanded": S.finder ? "true" : "false", onclick: () => { S.finder = !S.finder; render(); } },
+        band ? t("ទម្ងន់ ", "Weight ") + band[0] + "–" + band[1] + " kg" : t("រកសាយតាមទម្ងន់", "Size by weight"), icon("filter", 20))),
+    S.finder ? h("section", { class: "finder" }, h("b", null, "ជ្រើសរេីសទម្ងន់"),
+      h("div", { class: "bands" }, bands.map((b, i) => h("button", { type: "button", "aria-pressed": S.band === i ? "true" : "false", onclick: () => pickBand(i) }, b[0] + "–" + b[1]))),
+      band && !S.guides.map ? h("span", { class: "hint" }, S.guides.state === "loading" || S.guides.loading ? t("កំពុងរកសាយ…", "Finding sizes…") : tb("តារាងសាយមិនទាន់មាន សួរក្នុង chat", "Size charts not available, ask in chat")) : null) : null,
+    stockNote(),
+    list.length ? h("div", { class: "grid" }, list.map(p => card(p, fits && fits.get(p.code)))) : h("p", { class: "empty" }, band ? tb("គ្មានកូដត្រូវទម្ងន់នេះទេ", "No codes for this weight") : tb("មិនទាន់មានកូដក្នុងប្រភេទនេះ", "No codes here yet")),
+    askBlock()];
+}
+function viewProduct(code) {
+  const p = findIn(S.byCode, code);
+  if (!p) return viewNotFound(code);
+  const inf = info(p);
+  if (inf && inf.soldOut) return viewSoldOut(p);
+  wantGuides();
+  S.title = p.code + " · " + p.name;
+  if (S.pick.code !== p.code) S.pick = { code: p.code, colour: "", size: "" };
+  // gallery (built once; picking a colour or size only refreshes the box below it)
+  const track = h("div", { class: "track", "aria-label": t("រូប", "Photos") }, p.photos.map((u, i) => h("div", { class: "ph" }, photo(u, 1000, p.code + " " + (i + 1) + "/" + p.photos.length, i === 0))));
+  const counter = p.photos.length > 1 ? h("span", { class: "gn" }, "1 / " + p.photos.length) : null;
+  if (counter) track.addEventListener("scroll", () => { counter.textContent = (Math.round(track.scrollLeft / Math.max(1, track.clientWidth)) + 1) + " / " + p.photos.length; }, { passive: true });
+  const share = h("button", { type: "button", class: "ib share", "aria-label": t("ចម្លងលីង", "Copy link"), onclick: () => { copyText(pageBase() + "?c=" + encodeURIComponent(p.code)); toast(tb("បានចម្លងលីង", "Link copied")); } }, icon("share", 20));
+  const box = h("div", { class: "info" });
+  const fill = () => { const f = document.activeElement && document.activeElement.id; box.replaceChildren(); add(box, productInfo(p, inf, fill)); if (f && box.querySelector("#" + f)) box.querySelector("#" + f).focus({ preventScroll: true }); };
+  fill();
+  return [backBar(), h("div", { class: "pp" }, h("div", { class: "gal" }, track, counter, share), box)];
+}
+function colourModel(p, inf) {
+  const out = [], byName = new Map();
+  const get = (name, hex) => { const k = normName(name); if (!byName.has(k)) { const c = { name, hex: hex || "", sizes: new Map(), total: 0, rows: 0 }; byName.set(k, c); out.push(c); } return byName.get(k); };
+  p.colours.forEach(c => get(c.name, c.hex));
+  let blank = null;
+  if (inf) inf.rows.forEach(r => {
+    const c = r.colour ? get(r.colour, "") : (blank = blank || { name: "", sizes: new Map(), total: 0, rows: 0 });
+    c.rows++; c.total += Math.max(0, r.qty);
+    if (r.size) c.sizes.set(r.size, (c.sizes.get(r.size) || 0) + Math.max(0, r.qty));
+  });
+  return { colours: out, blank, colourless: !!blank && !out.some(c => c.rows) };
+}
+function productInfo(p, inf, refresh) {
+  const m = colourModel(p, inf), pick = S.pick;
+  if (inf && !m.colourless && !m.colours.some(c => c.name === pick.colour && c.total > 0)) { const first = m.colours.find(c => c.total > 0); if (first && !pick.colour) pick.colour = first.name; }
+  const sel = m.colours.find(c => c.name === pick.colour) || null;
+  const qtyOf = size => !inf ? null : m.colourless ? (m.blank.sizes.get(size) || 0) : sel ? (sel.sizes.get(size) || 0) : inf.sizes.reduce((s, x) => x[0] === size ? s + x[1] : s, 0);
+  const guide = guideOf(p);
+  const rec = guide ? guideFit(guide, S.weight) : null;
+  if (pick.size && inf && !(qtyOf(pick.size) > 0)) pick.size = "";
+  const out = [];
+  out.push(h("div", null, h("h1", { class: "pcode" }, p.code + " · " + p.name), p.km ? h("p", { class: "pkm" }, p.km) : null));
+  if (p.price) out.push(priceEl(p, "pprice"));
+  out.push(inf ? h("span", { class: "chk" }, t("ស្តុកពិនិត្យ", "Stock checked ") + whenText(S.stock.at))
+    : h("span", { class: "chk warn" }, tb("ស្តុកមិនទាន់បញ្ជាក់ សូមសួរក្នុង chat", "Stock not confirmed, ask us in chat")));
+  // colours
+  const named = m.colours.filter(c => !inf || m.colourless || c.rows || p.colours.some(x => x.name === c.name));
+  if (named.length) {
+    out.push(h("div", { class: "lbl" }, tb("ពណ៌", "COLOUR") + ":", h("span", null, pick.colour || "")));
+    out.push(h("div", { class: "cols" }, named.map(c => {
+      const outOf = inf && !m.colourless && c.total <= 0;
+      const i = h("i"); if (c.hex) i.style.backgroundColor = c.hex;
+      return h("button", { type: "button", id: "col-" + named.indexOf(c), class: outOf ? "col out" : "col", "aria-pressed": pick.colour === c.name ? "true" : "false",
+        "aria-label": c.name + (outOf ? " · " + t("អស់ស្តុក", "sold out") : ""), title: c.name,
+        onclick: () => { pick.colour = pick.colour === c.name ? "" : c.name; refresh(); } }, i);
+    })));
+  }
+  // sizes in this colour
+  if (inf && inf.sizes.length) {
+    out.push(h("div", { class: "lbl" }, tb("សាយ", "SIZE"), m.colourless || !sel ? null : h("small", null, tb("មានក្នុងពណ៌នេះ", "in this colour"))));
+    out.push(h("div", { class: "sizes" }, inf.sizes.map(([s], i) => {
+      const q = qtyOf(s), cls = q > 0 ? (s === rec ? "size fitme" : "size") : "size out";
+      const note = q <= 0 ? t("អស់ស្តុក", "sold out") : s === rec ? t("ត្រូវ", "fits") : q <= 1 ? t("សល់តិច", "few left") : t("មាន", "in stock");
+      return h("button", { type: "button", id: "sz-" + i, class: cls, "aria-pressed": pick.size === s ? "true" : "false", "aria-disabled": q > 0 ? null : "true",
+        onclick: () => { if (q > 0) { pick.size = pick.size === s ? "" : s; refresh(); } } }, h("span", { class: "sn" }, s), h("small", null, note));   // only the size is struck, never the word "sold out"
+    })));
+  }
+  // weight → size
+  let recLine, recNote = null;
+  if (!guide) recLine = h("span", { class: "rec no" }, S.guides.loading ? "…" : tb("សូមសួរយើង", "Ask us in chat"));
+  else if (!rec) recLine = h("span", { class: "rec no" }, tb("សូមសួរយើង", "Ask us in chat"));
+  else {
+    recLine = h("span", { class: "rec" }, "→ " + tb("សាយ " + rec + " ត្រូវ", "Size " + rec + " fits"));
+    if (inf && !(qtyOf(rec) > 0)) {
+      const others = m.colourless ? [] : m.colours.filter(c => (c.sizes.get(rec) || 0) > 0).map(c => c.name);
+      recNote = h("span", { class: "recnote" }, t("សាយ " + rec + " អស់ស្តុក" + (sel ? "ក្នុងពណ៌នេះ" : "") + (others.length ? " · នៅមានពណ៌ " + others.join(", ") : ""), rec + " is sold out" + (sel ? " in this colour" : "") + (others.length ? " · still in " + others.join(", ") : "")));
+    }
+  }
+  out.push(h("div", { class: "wbox" }, h("b", null, t("មិនដឹងសាយ? ដាក់ទម្ងន់គាត់", "Not sure? Enter his weight"), EN() ? null : h("small", null, "Not sure? Enter his weight")),
+    h("div", { class: "step" }, stepper("pw", refresh), recLine), recNote));
+  // order by chat
+  const sum = [p.code, pick.colour, pick.size].filter(Boolean).join(" · ");
+  out.push(h("p", { class: "sum" }, sum));
+  out.push(h("div", { class: "btns" }, chatButtons(() => chatText({ code: p.code, colour: pick.colour, size: pick.size }, pageBase()))));
+  out.push(h("p", { class: "hint" }, t("Telegram បើកជាមួយសារ “" + sum + "” រួចហើយ។ Messenger: សារត្រូវបានចម្លង គ្រាន់តែបិទភ្ជាប់។", "Telegram opens with “" + sum + "” already typed. Messenger: the message is copied, just paste it.")));
+  // folds
+  const rows = guide ? [...guide].sort((a, b) => sizeRank(a[0]) - sizeRank(b[0])) : [];
+  out.push(h("div", null,
+    h("details", { open: true }, h("summary", null, tb("តារាងសាយ", "SIZE GUIDE")), h("div", null, rows.length ? guideTable(rows.map(([s, r]) => ({ size: s, min: r.min, max: r.max })), rec)
+      : h("span", null, tb("តារាងសាយសម្រាប់កូដនេះមិនទាន់មាន សួរក្នុង chat", "No chart for this code yet, ask us in chat")), inLink(link("#size"), { class: "more" }, tb("តារាងសាយទូទៅ", "General size guide")))),
+    h("details", null, h("summary", null, tb("ដឹកជញ្ជូន និងបង់ប្រាក់", "DELIVERY & PAYMENT")), h("div", null, deliveryText(), inLink(link("#help"), { class: "more" }, tb("របៀបកុម្ម៉ង់ & ជំនួយ", "How to order & help"))))));
+  return out;
+}
+function guideTable(rows, hit) {
+  return h("table", { class: "gt" }, h("thead", null, h("tr", null, h("th", null, "SIZE"), h("th", null, tb("គីឡូ", "WEIGHT")))),
+    h("tbody", null, rows.map(r => h("tr", { class: r.size === hit ? "hit" : null }, h("td", null, r.size), h("td", null, r.min + "–" + r.max + " kg")))));
+}
+function stepper(id, refresh) {
+  const set = w => { S.weight = clampW(w); store.set(LS.weight, String(S.weight)); refresh(); };
+  return h("div", { class: "stepper" },
+    h("button", { type: "button", id: id + "-minus", "aria-label": t("ដក 1 គីឡូ", "1 kg less"), onclick: () => set(S.weight - 1) }, "−"),
+    h("label", null, h("input", { id: id + "-kg", type: "number", inputmode: "numeric", min: 30, max: 150, value: S.weight, "aria-label": t("ទម្ងន់ គីឡូ", "Weight in kg"), onchange: e => set(e.target.value) }), "kg"),
+    h("button", { type: "button", id: id + "-plus", "aria-label": t("ថែម 1 គីឡូ", "1 kg more"), onclick: () => set(S.weight + 1) }, "+"));
+}
+function deliveryText() {
+  const d = t(S.cfg.delivery_km, S.cfg.delivery_en) || S.cfg.delivery_km, pay = t(S.cfg.payment_km, S.cfg.payment_en) || S.cfg.payment_km;
+  return [d ? h("span", null, d) : null, pay ? h("span", null, pay) : null, !d && !pay ? h("span", null, tb("សូមសួរក្នុង chat អំពីតម្លៃដឹក និងការបង់ប្រាក់", "Ask us in chat about delivery and payment")) : null];
+}
+function similarTo(p) {
+  const same = S.all.filter(x => x !== p && listed(x) && x.categories.some(id => p.categories.indexOf(id) >= 0));
+  const rest = S.all.filter(x => x !== p && listed(x) && same.indexOf(x) < 0);
+  return same.concat(rest).slice(0, 4);
+}
+function viewSoldOut(p) {
+  S.title = p.code + " · " + t("អស់ស្តុក", "sold out");
+  const sim = similarTo(p);
+  return [backBar(), h("section", { class: "msg" }, h("div", { class: "thumbout" }, photo(p.photos[0], 300, p.code)),
+    h("span", { class: "bigcode" }, p.code), h("span", { class: "red" }, "SOLD OUT"),
+    h("h1", null, t(p.code + " អស់ស្តុកហើយ", p.code + " is sold out")),
+    h("p", null, t("សុំទោស កូដនេះលក់អស់ហើយ។ មើលកូដស្រដៀងខាងក្រោម។", "Sorry, this code sold out. Similar codes below.")), EN() ? null : h("p", null, "Sorry, this code sold out. Similar codes below."),
+    h("div", { class: "btns" }, chatButtons(() => chatText({ code: p.code, ask: "កូដនេះនឹងមានមកវិញទេ?" }, pageBase()), { tg: tb("សួរថានឹងមកវិញ", "ASK IF IT COMES BACK"), ms: "MESSENGER" }))),
+    sim.length ? [secHead("កូដស្រដៀង", "SIMILAR"), h("div", { class: "grid" }, sim.map(x => card(x)))] : null];
+}
+function viewNotFound(code) {
+  S.title = t("រកមិនឃើញកូដ", "Code not found");
+  return [backBar(), h("section", { class: "msg" }, h("span", { class: "bigcode" }, code),
+    h("h1", null, t("រកមិនឃើញកូដ “" + code + "”", "Code “" + code + "” not found")),
+    h("p", null, t("កូដនេះប្រហែលជាមិនទាន់ដាក់លើវេបសាយ ឬអស់ស្តុក។ សាកសួរក្រុមការងារយើងបាន។", "Not on the site yet, or sold out. Ask our team.")), EN() ? null : h("p", null, "Not on the site yet, or sold out. Ask us."),
+    h("div", { class: "btns" }, inLink(link("#search"), { class: "btn line", onclick: () => { S.q = ""; } }, tb("ស្វែងរក", "SEARCH")),
+      chatButtons(() => chatText({ ask: "រកកូដ: " + code }, pageBase()), { tg: tb("សួរតាម TELEGRAM", "ASK ON TELEGRAM"), ms: "MESSENGER" })))];
+}
+function viewSearch(same) {
+  S.title = t("ស្វែងរក", "Search");
+  const results = h("div");
+  const fillResults = () => { results.replaceChildren(); add(results, searchResults()); };
+  const input = h("input", { id: "q", type: "search", value: S.q, placeholder: t("វាយកូដ ឬឈ្មោះ", "Type a code or name"), autocomplete: "off", autocapitalize: "characters", spellcheck: "false", enterkeyhint: "search", maxlength: 40,
+    "aria-label": t("ស្វែងរកកូដ ឬឈ្មោះ", "Search code or name"), oninput: e => { S.q = e.target.value; fillResults(); },
+    onkeydown: e => { if (e.key === "Enter") { const r = searchProducts(S.all, S.q, S.catById); if (r.length === 1) go(link("?c=" + encodeURIComponent(r[0].code))); else e.target.blur(); } } });
+  fillResults();
+  if (!same) setTimeout(() => { const el = document.getElementById("q"); if (el && document.activeElement !== el) el.focus(); }, 60);   // the live box, not one a later redraw replaced
+  return [backBar(true), h("div", { class: "sbar" }, icon("search", 20), input,
+    h("button", { type: "button", class: "ib", "aria-label": t("លុប", "Clear"), onclick: () => { S.q = ""; input.value = ""; fillResults(); input.focus(); } }, icon("close", 18))), results];
+}
+function searchResults() {
+  const q = S.q.trim();
+  if (!q) {
+    wantLive(false);
+    const codes = (liveNowList() || lastLiveList()).map(x => x.p).filter(listed).slice(0, 4).map(p => p.code);
+    const words = S.cats.filter(c => visibleCodes(c).length).slice(0, 4).map(c => c.km);
+    const chips = codes.concat(words);
+    return [chips.length ? [h("p", { class: "lab" }, tb("ពេញនិយម", "POPULAR")), h("div", { class: "chips" }, chips.map(c => h("button", { type: "button", class: "chip", onclick: () => { S.q = c; render(); } }, c)))] : null,
+      h("p", { class: "empty" }, t("វាយកូដដែលឃើញក្នុង LIVE ឬក្នុង comment ដូចជា N500", "Type the code you saw on live or in a comment, like N500"))];
+  }
+  const res = searchProducts(S.all, q, S.catById);
+  if (!res.length) return h("section", { class: "msg" }, h("h1", null, t("រកមិនឃើញ “" + q + "”", "Nothing for “" + q + "”")),
+    h("p", null, t("កូដនេះប្រហែលជាមិនទាន់ដាក់លើវេបសាយ ឬអស់ស្តុក។ សាកសួរក្រុមការងារយើងបាន។", "Not on the site yet, or sold out. Ask our team.")),
+    h("div", { class: "btns" }, chatButtons(() => chatText({ ask: "រកកូដ: " + q }, pageBase()), { tg: tb("សួរតាម TELEGRAM", "ASK ON TELEGRAM"), ms: "MESSENGER" })));
+  return [h("p", { class: "lab" }, res.length + t(" លទ្ធផល · results for “", " results for “") + q + "”"),
+    res.slice(0, 60).map(p => {
+      const inf = info(p), sold = inf && inf.soldOut;
+      return inLink(link("?c=" + encodeURIComponent(p.code)), { class: "lrow" }, h("div", { class: "th ph" }, photo(p.photos[0], 200, p.code)),
+        h("div", { class: "tx" }, h("b", null, p.code + " · " + p.name),
+          inf ? h("span", { class: sold ? "out" : null }, sold ? tb("អស់ស្តុក", "Sold out") : inf.sizes.filter(x => x[1] > 0).map(x => x[0]).join(" · ") + (inf.few ? " · " + t("សល់តិច", "few left") : "")) : null),
+        priceEl(p));
+    })];
+}
+function viewLive() {
+  wantLive(false);
+  if (!S.livePoll) S.livePoll = setInterval(() => { if (!document.hidden) wantLive(true); }, LIVE_POLL_MS);
+  const now = liveNowList(), last = lastLiveList();
+  const tab = S.liveTab >= 0 ? S.liveTab : now ? 0 : 1, list = tab === 0 ? now || [] : last;
+  S.title = "LIVE";
+  const headline = tab === 0 ? (now ? tb("កំពុង LIVE ឥឡូវនេះ", "On now") + " · " + now.length + t(" កូដ", " codes") : tb("មិនមាន LIVE ឥឡូវនេះ", "Not live right now"))
+    : tb("LIVE មុន", "LAST LIVE") + (lastRun(S.live.runs) && lastRun(S.live.runs).start ? " · " + whenText(lastRun(S.live.runs).start) : "") + " · " + last.length + t(" កូដ", " codes");
+  const social = [S.cfg.facebook ? extLink(S.cfg.facebook, { class: "btn" }, t("មើលលើ FACEBOOK", "WATCH ON FACEBOOK")) : null, S.cfg.tiktok ? extLink(S.cfg.tiktok, { class: "btn" }, "TIKTOK") : null].filter(Boolean);
+  return [backBar(), h("section", { class: "livehead" }, h("span", { class: "big" }, h("span", { class: now ? "dot on" : "dot" }), "LIVE"), h("b", null, headline),
+    h("p", null, tb("កូដទាំងអស់ដែលបានបង្ហាញ តាមលំដាប់", "Every code shown, in order")), social.length ? h("div", { class: social.length > 1 ? "btns two" : "btns" }, social) : null),
+    h("div", { class: "tabs full", role: "tablist" }, [tb("ឥឡូវនេះ", "NOW"), tb("LIVE មុន", "LAST LIVE")].map((label, i) =>
+      h("button", { type: "button", role: "tab", class: "tab", "aria-selected": tab === i ? "true" : "false", onclick: () => { S.liveTab = i; render(); } }, label))),
+    list.length ? list.map(({ p, at }) => {
+      const inf = info(p), sold = inf && inf.soldOut;
+      return h("div", { class: "lrow" }, h("time", { datetime: at }, hm(at)), inLink(link("?c=" + encodeURIComponent(p.code)), { class: "th ph", tabindex: "-1", "aria-hidden": "true" }, photo(p.photos[0], 200, p.code)),
+        h("div", { class: "tx" }, h("b", null, p.code + " · " + p.name),
+          inf ? h("span", { class: sold ? "out" : null }, sold ? tb("អស់ស្តុក", "Sold out") : inf.sizes.filter(x => x[1] > 0).map(x => x[0]).join(" · ") + (inf.few ? " · " + t("សល់តិច", "few left") : "")) : null),
+        inLink(link("?c=" + encodeURIComponent(p.code)), { class: sold ? "go out" : "go" }, sold ? t("អស់ស្តុក", "Sold out") : t("មើល", "View")));
+    }) : h("p", { class: "empty" }, S.live.loading && !S.live.at ? "…" : tab === 0 ? tb("កូដនឹងបង្ហាញនៅទីនេះពេល LIVE", "Codes appear here during the live") : tb("មិនទាន់មានកូដ", "No codes yet")),
+    h("p", { class: "empty" }, tb("រាល់កូដដែលបង្ហាញលើ LIVE ចូលទីនេះភ្លាមៗ", "Each code shown on live appears here right away"))];
+}
+function viewHelp() {
+  S.title = t("របៀបកុម្ម៉ង់ & ជំនួយ", "How to order & help");
+  const ask = tb("សូមសួរក្នុង chat", "Please ask us in chat");
+  const faq = [
+    ["ដឹកជញ្ជូនប៉ុន្មានថ្ងៃ?", "How long is delivery?", t(S.cfg.delivery_km, S.cfg.delivery_en) || S.cfg.delivery_km || ask],
+    ["បង់ប្រាក់យ៉ាងម៉េច?", "How do I pay?", t(S.cfg.payment_km, S.cfg.payment_en) || S.cfg.payment_km || ask],
+    ["ធ្វើម៉េចដឹងសាយត្រូវ?", "How do I find the right size?", t("មើល តារាងសាយ ឬដាក់ទម្ងន់ក្នុងទំព័រទំនិញ។ ក្រុមការងារប្រាប់សាយដែលត្រូវ។", "See the size guide, or enter the weight on the product page. Our team tells you the size that fits.")],
+    ["ប្តូរសាយបានទេ?", "Can I exchange the size?", t(S.cfg.exchange_km, S.cfg.exchange_en) || S.cfg.exchange_km || ask],
+    ["ទំនិញនៅមានទេ?", "Is it still in stock?", t("សាយដែលបង្ហាញលើវេបសាយ គឺសាយដែលនៅមានក្នុងស្តុក។ ក្រុមការងារយើងនឹងបញ្ជាក់ម្តងទៀតក្នុង chat។", "The sizes on the site are the sizes we have in stock. Our team confirms again in chat.")],
+    ["កុម្ម៉ង់ច្រើនកូដម្តងបានទេ?", "Can I order several codes at once?", t("បាន។ ប្រាប់ admin កូដទាំងអស់ក្នុង chat តែមួយ។", "Yes. Tell the admin all the codes in one chat.")],
+  ];
+  const steps = [["ជ្រើសកូដ ពណ៌ សាយ", "Pick code, colour, size"], ["ឆាតតាម Telegram / Messenger", "Chat on Telegram / Messenger"], ["បង់ប្រាក់ ផ្ញើស្លីប យើងដឹក", "Pay, send the slip, we deliver"]];
+  return [backBar(), h("h1", { class: "ttl" }, EN() ? "HOW TO ORDER & HELP" : "របៀបកុម្ម៉ង់ & ជំនួយ"), EN() ? null : h("div", { class: "ttl-en en" }, "HOW TO ORDER & HELP"),
+    h("div", { class: "steps" }, steps.map((s, i) => h("div", { class: "stp" }, h("b", null, String(i + 1)), h("span", null, t(s[0], s[1]), EN() ? null : h("small", null, s[1]))))),
+    secHead("សំណួរញឹកញាប់", "QUESTIONS"),
+    h("div", { style: null, class: "faq" }, faq.map(([q, en, a]) => h("details", null, h("summary", null, h("span", null, t(q, en), EN() ? null : h("small", { class: "mu" }, " · " + en))), h("div", null, a)))),
+    secHead("នៅមានសំណួរ?", "STILL NEED HELP?"),
+    h("div", { class: "btns", style: null }, chatButtons(() => chatText({}, pageBase()), { tg: "TELEGRAM", ms: "MESSENGER" })),
+    S.cfg.reply_hours ? h("p", { class: "empty" }, tb("ម៉ោងឆ្លើយ", "Reply hours") + ": " + S.cfg.reply_hours) : null,
+    footer()];
+}
+function viewSize() {
+  wantGuides();
+  S.title = t("តារាងសាយ", "Size guide");
+  const tab = S.sizeTab === 1 ? 1 : 0, map = S.guides.map;   // general table = built from every code's chart
+  const rows = map ? generalTable(map, tab === 1) : [];
+  const box = h("div");
+  const fill = () => { box.replaceChildren(); add(box, sizeBody(rows, tab, fill)); };
+  fill();
+  return [backBar(), h("h1", { class: "ttl" }, EN() ? "SIZE GUIDE" : "តារាងសាយ"), EN() ? null : h("div", { class: "ttl-en en" }, "SIZE GUIDE"),
+    h("div", { class: "tabs full", role: "tablist" }, [tb("អាវ", "SHIRTS"), tb("ខោ", "PANTS")].map((label, i) =>
+      h("button", { type: "button", role: "tab", class: "tab", "aria-selected": tab === i ? "true" : "false", onclick: () => { S.sizeTab = i; render(); } }, label))),
+    box];
+}
+function sizeBody(rows, tab, refresh) {
+  const hit = rows.length ? guideFit(new Map(rows.map(r => [r.size, r])), S.weight) : null;
+  return [h("div", { class: "wbox", style: null }, h("b", null, "ជ្រើសរេីសទម្ងន់"), h("div", { class: "step" }, stepper("gw", refresh),
+      h("span", { class: hit ? "rec" : "rec no" }, hit ? tb("សាយដែលត្រូវ", "Your size") + ": " + hit : rows.length ? tb("សូមសួរយើង", "Ask us in chat") : ""))),
+    rows.length ? h("div", { class: "info" }, guideTable(rows, hit), h("span", { class: "hint" }, t("តារាងទូទៅ គណនាពីតារាងរបស់ " + Math.max(...rows.map(r => r.n)) + " កូដ", "General guide, worked out from the charts of " + Math.max(...rows.map(r => r.n)) + " codes")))
+      : h("p", { class: "empty" }, S.guides.loading ? "…" : tb("តារាងទូទៅមិនទាន់មាន សួរពួកយើងក្នុង chat ជាមួយទម្ងន់ និងកម្ពស់", "The general table isn't ready yet. Ask us in chat with the weight and height.")),
+    h("section", { class: "info" }, h("b", null, tb("សំខាន់", "Good to know")),
+      h("p", { class: "hint" }, t("• តារាងនេះជាតារាងទូទៅ។ កូដនីមួយៗមានតារាងផ្ទាល់ខ្លួននៅទំព័រទំនិញ ព្រោះទ្រនាប់ និងប្រវែងអាវខុសគ្នា។", "• This is a general guide. Each code has its own chart on its page: chest and length differ by style.")),
+      h("p", { class: "hint" }, t("• មិនប្រាកដ? សួរពួកយើងក្នុង chat ជាមួយទម្ងន់ និងកម្ពស់។", "• Not sure? Ask us in chat with the weight and height.")),
+      h("div", { class: "btns" }, chatButtons(() => chatText({}, pageBase()))))];
+}
+function viewMenu() {
+  S.title = t("ម៉ឺនុយ", "Menu");
+  if (S.cat) wantLive(false);
+  const now = S.cat ? liveNowList() : null;
+  const setLang = l => { S.lang = l; store.set(LS.lang, l); document.documentElement.lang = l === "en" ? "en" : "km"; render(); };
+  const cats = S.cat ? S.cats.filter(c => visibleCodes(c).length) : [];
+  return [h("div", { class: "mtop" }, h("button", { type: "button", class: "ib", "aria-label": t("បិទ", "Close"), onclick: back }, icon("close")), h("span", { class: "wm" }, "VH MEN"), h("span", { class: "ib" })),
+    inLink(link("#search"), { class: "msearch" }, icon("search", 18), t("ស្វែងរកកូដ ឬឈ្មោះ", "Search code or name")),
+    inLink(link("#live"), { class: "mlive" }, h("span", { class: now ? "dot on" : "dot" }), "LIVE",
+      h("small", null, now ? t("កំពុង LIVE ឥឡូវនេះ", "On now") : S.cfg.live_time ? t("ថ្ងៃនេះ ម៉ោង ", "Today at ") + S.cfg.live_time + t(" · កូដដែលបង្ហាញ", " · codes shown") : t("កូដដែលបង្ហាញ", "Codes shown"))),
+    h("p", { class: "lab" }, tb("ប្រភេទ", "CATEGORIES")),
+    h("nav", null, cats.length ? [inLink(link("?cat=all"), { class: "mitem" }, h("span", null, t("ទាំងអស់", "All")), EN() ? null : h("small", null, "ALL"))].concat(cats.map(c => inLink(link("?cat=" + c.slug), { class: "mitem" }, h("span", null, EN() ? c.en || c.km : c.km), EN() ? null : h("small", null, c.en)))) : null,
+      inLink(link("#size"), { class: "mitem" }, h("span", null, t("តារាងសាយ", "Size guide")), EN() ? null : h("small", null, "Size guide")),
+      inLink(link("#help"), { class: "mitem" }, h("span", null, t("របៀបកុម្ម៉ង់ & ជំនួយ", "How to order & help")), EN() ? null : h("small", null, "How to order & help"))),
+    h("div", { class: "lang" }, h("span", { class: "mu" }, tb("ភាសា", "Language")),
+      h("button", { type: "button", lang: "km", "aria-pressed": EN() ? "false" : "true", onclick: () => setLang("km") }, "ខ្មែរ"),
+      h("button", { type: "button", lang: "en", "aria-pressed": EN() ? "true" : "false", onclick: () => setLang("en") }, "EN"))];
+}
+
+// ---- start
+function boot() {
+  app = document.getElementById("app");
+  const raw = document.getElementById("shop-settings");
+  S.cfg = readSettings(raw ? raw.textContent : "{}");
+  OLD_LS.forEach(k => store.del(k));
+  S.lang = store.get(LS.lang) === "en" ? "en" : "km";
+  document.documentElement.lang = S.lang === "en" ? "en" : "km";
+  S.weight = clampW(store.get(LS.weight) || 65);
+  try { const b = Number(sessionStorage.getItem(LS.band)); S.band = Number.isInteger(b) && sessionStorage.getItem(LS.band) !== null ? b : -1; } catch (e) {}
+  toastEl = h("div", { class: "toast", role: "status", "aria-live": "polite" });
+  document.body.append(toastEl);
+  const f = document.createElement("link"); f.rel = "stylesheet"; f.href = SRC.fonts; document.head.append(f);   // not render-blocking
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  document.addEventListener("click", onClick);
+  window.addEventListener("popstate", e => render({ y: (e.state && e.state.y) || 0 }));
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) return;
+    if (Date.now() - S.stock.checkedAt > STOCK_CHECK_MS) loadStock();
+    if (Date.now() - (S.catCheckedAt || 0) > CATALOG_CHECK_MS) loadCatalog();
+  });
+  setTimeout(() => { S.stockWaitOver = true; if (S.stock.state === "loading") render(); }, 4000);
+  setInterval(() => { if (!document.hidden) loadStock(); }, STOCK_CHECK_MS);
+  render();
+  loadCatalog();
+  loadStock();
+}
+
+const TEST = typeof globalThis !== "undefined" ? globalThis.__VHM_SHOP_TEST__ : null;
+if (TEST && typeof TEST === "object") TEST.api = { SRC, DEFAULTS, readSettings, plain, normCode, normSize, sizeRank, b64ToBytes, inflateRaw, gunzipBytes, gunzipText, sha256Hex, contentJson, checkCatalog, decodeCatalogDoc, indexStock, summarize, looksLikeSellout, parseRange, parseGuides, guideFit, generalTable, parseLiveFeed, nowRun, lastRun, findIn, liveProducts, searchProducts, chatText };
+if (typeof document !== "undefined" && document.getElementById && document.getElementById("app")) boot();
+})();
+</script>
+</body>
+</html>
