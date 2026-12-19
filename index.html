@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qn92Q/ISug5TnCw+15nIy604mOJgd5QuRLagkx9ucTs='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https://firebasestorage.googleapis.com https://wsrv.nl; connect-src https://firestore.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zzwDCGqVCFkFAF2j0Rr3+2BZkpKO5+LHTOWt4fbrE0c='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https://firebasestorage.googleapis.com https://wsrv.nl; connect-src https://firestore.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#FFFFFF">
 <title>VH MEN · Shop</title>
@@ -984,7 +984,7 @@ function card(p, fit) {
   const inf = info(p);
   return inLink(link("?c=" + encodeURIComponent(p.code)), { class: "card" },
     h("div", { class: "ph" }, photo(p.photos[0], 400, p.code + " " + p.name),
-      inf && inf.soldOut ? h("span", { class: "badge" }, tb("អស់ស្តុក", "SOLD OUT")) : inf && inf.few ? h("span", { class: "badge" }, tb("សល់តិច", "FEW LEFT")) : null),
+      inf && inf.soldOut ? h("span", { class: "badge" }, tb("អស់ស្តុក", "SOLD OUT")) : inf && inf.few ? h("span", { class: "badge" }, tb("មានតិច", "FEW LEFT")) : null),
     h("div", { class: "cb" }, h("span", { class: "nm" }, p.code + " · " + p.name), priceEl(p), swatches(inf, 4), sizeLine(inf), fitLine(fit)));
 }
 function mini(p) {
@@ -1126,6 +1126,11 @@ function colourModel(p, inf) {
   });
   return { colours: out, blank, colourless: !!blank && !out.some(c => c.rows) };
 }
+// Size-box note. The stock file has no counts (1 = in stock, 0 = sold out), so "few left" comes
+// only from the code's own flag (2 pieces or fewer in total), never from one size's 1.
+function sizeNote(q, fits, few) {
+  return q <= 0 ? ["អស់ស្តុក", "sold out"] : fits ? ["ត្រូវ", "fits"] : few ? ["មានតិច", "few left"] : ["មាន", "in stock"];
+}
 function productInfo(p, inf, refresh) {
   const m = colourModel(p, inf), pick = S.pick;
   if (inf && !m.colourless && !m.colours.some(c => c.name === pick.colour && c.total > 0)) { const first = m.colours.find(c => c.total > 0); if (first && !pick.colour) pick.colour = first.name; }
@@ -1156,7 +1161,7 @@ function productInfo(p, inf, refresh) {
     out.push(h("div", { class: "lbl" }, tb("សាយ", "SIZE"), m.colourless || !sel ? null : h("small", null, tb("មានក្នុងពណ៌នេះ", "in this colour"))));
     out.push(h("div", { class: "sizes" }, inf.sizes.map(([s], i) => {
       const q = qtyOf(s), cls = q > 0 ? (s === rec ? "size fitme" : "size") : "size out";
-      const note = q <= 0 ? t("អស់ស្តុក", "sold out") : s === rec ? t("ត្រូវ", "fits") : q <= 1 ? t("សល់តិច", "few left") : t("មាន", "in stock");
+      const note = t(...sizeNote(q, s === rec, inf.few));
       return h("button", { type: "button", id: "sz-" + i, class: cls, "aria-pressed": pick.size === s ? "true" : "false", "aria-disabled": q > 0 ? null : "true",
         onclick: () => { if (q > 0) { pick.size = pick.size === s ? "" : s; refresh(); } } }, h("span", { class: "sn" }, s), h("small", null, note));   // only the size is struck, never the word "sold out"
     })));
@@ -1256,7 +1261,7 @@ function searchResults() {
       const inf = info(p), sold = inf && inf.soldOut;
       return inLink(link("?c=" + encodeURIComponent(p.code)), { class: "lrow" }, h("div", { class: "th ph" }, photo(p.photos[0], 200, p.code)),
         h("div", { class: "tx" }, h("b", null, p.code + " · " + p.name),
-          inf ? h("span", { class: sold ? "out" : null }, sold ? tb("អស់ស្តុក", "Sold out") : inf.sizes.filter(x => x[1] > 0).map(x => x[0]).join(" · ") + (inf.few ? " · " + t("សល់តិច", "few left") : "")) : null),
+          inf ? h("span", { class: sold ? "out" : null }, sold ? tb("អស់ស្តុក", "Sold out") : inf.sizes.filter(x => x[1] > 0).map(x => x[0]).join(" · ") + (inf.few ? " · " + t("មានតិច", "few left") : "")) : null),
         priceEl(p));
     })];
 }
@@ -1277,7 +1282,7 @@ function viewLive() {
       const inf = info(p), sold = inf && inf.soldOut;
       return h("div", { class: "lrow" }, h("time", { datetime: at }, hm(at)), inLink(link("?c=" + encodeURIComponent(p.code)), { class: "th ph", tabindex: "-1", "aria-hidden": "true" }, photo(p.photos[0], 200, p.code)),
         h("div", { class: "tx" }, h("b", null, p.code + " · " + p.name),
-          inf ? h("span", { class: sold ? "out" : null }, sold ? tb("អស់ស្តុក", "Sold out") : inf.sizes.filter(x => x[1] > 0).map(x => x[0]).join(" · ") + (inf.few ? " · " + t("សល់តិច", "few left") : "")) : null),
+          inf ? h("span", { class: sold ? "out" : null }, sold ? tb("អស់ស្តុក", "Sold out") : inf.sizes.filter(x => x[1] > 0).map(x => x[0]).join(" · ") + (inf.few ? " · " + t("មានតិច", "few left") : "")) : null),
         inLink(link("?c=" + encodeURIComponent(p.code)), { class: sold ? "go out" : "go" }, sold ? t("អស់ស្តុក", "Sold out") : t("មើល", "View")));
     }) : h("p", { class: "empty" }, S.live.loading && !S.live.at ? "…" : tab === 0 ? tb("កូដនឹងបង្ហាញនៅទីនេះពេល LIVE", "Codes appear here during the live") : tb("មិនទាន់មានកូដ", "No codes yet")),
     h("p", { class: "empty" }, tb("រាល់កូដដែលបង្ហាញលើ LIVE ចូលទីនេះភ្លាមៗ", "Each code shown on live appears here right away"))];
@@ -1375,7 +1380,7 @@ function boot() {
 }
 
 const TEST = typeof globalThis !== "undefined" ? globalThis.__VHM_SHOP_TEST__ : null;
-if (TEST && typeof TEST === "object") TEST.api = { SRC, DEFAULTS, readSettings, plain, normCode, normSize, sizeRank, b64ToBytes, inflateRaw, gunzipBytes, gunzipText, sha256Hex, contentJson, checkCatalog, decodeCatalogDoc, indexStock, summarize, looksLikeSellout, parseRange, parseGuides, guideFit, generalTable, parseLiveFeed, nowRun, lastRun, findIn, liveProducts, searchProducts, chatText, dotOf, stockColours };
+if (TEST && typeof TEST === "object") TEST.api = { SRC, DEFAULTS, readSettings, plain, normCode, normSize, sizeRank, b64ToBytes, inflateRaw, gunzipBytes, gunzipText, sha256Hex, contentJson, checkCatalog, decodeCatalogDoc, indexStock, summarize, looksLikeSellout, parseRange, parseGuides, guideFit, generalTable, parseLiveFeed, nowRun, lastRun, findIn, liveProducts, searchProducts, chatText, dotOf, stockColours, sizeNote };
 if (typeof document !== "undefined" && document.getElementById && document.getElementById("app")) boot();
 })();
 </script>
