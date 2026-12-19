@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Sx+igFk5T0U0eXsvb+3ceve+30FvRua0tMYKz7RoI2g='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https://firebasestorage.googleapis.com https://wsrv.nl; connect-src https://firestore.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qn92Q/ISug5TnCw+15nIy604mOJgd5QuRLagkx9ucTs='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https://firebasestorage.googleapis.com https://wsrv.nl; connect-src https://firestore.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#FFFFFF">
 <title>VH MEN · Shop</title>
@@ -79,11 +79,11 @@ footer nav a,.social a{min-height:40px;display:flex;align-items:center}
 .tabs.full{gap:0}.tabs.full .tab{flex:1;justify-content:center;height:48px;font-size:13.5px}
 .bar{position:sticky;top:0;z-index:10;background:#fff;min-height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 16px;border-bottom:1px solid var(--l3)}
 .bar .count{font-size:13px;color:var(--mu)}
-.fbtn{height:44px;padding:0 10px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
 .finder{padding:16px;background:var(--g1);display:flex;flex-direction:column;gap:10px}
-.finder b{font-size:15px}
-.bands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.bands button{height:44px;border:1px solid var(--l4);background:#fff;font-size:14px}
+.finder b{font-size:15px;display:flex;flex-direction:column;gap:2px}
+.finder b small{font-size:12px;font-weight:400;color:var(--mu)}
+.bands{display:flex;flex-wrap:wrap;gap:6px}
+.bands button{flex:1 1 56px;min-width:0;height:44px;padding:0 2px;border:1px solid var(--l4);background:#fff;font-size:14px;white-space:nowrap}
 .bands button[aria-pressed=true]{border:1.5px solid var(--ink);background:var(--ink);color:#fff;font-weight:700}
 .note{padding:10px 16px;font-size:12.5px;color:var(--mu2);background:var(--g1)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2px;padding-top:2px}
@@ -230,7 +230,7 @@ table.gt{width:100%;border-collapse:collapse;font-size:14px;white-space:normal}
   "payment_en": "",
   "exchange_km": "",
   "exchange_en": "",
-  "weight_bands": [[50, 60], [60, 70], [70, 80], [80, 90]],
+  "weight_bands": [[50, 60], [60, 70], [70, 80], [80, 90], [90, 100]],
   "stock_max_age_hours": 72,
   "colour_dots": {}
 }
@@ -264,7 +264,7 @@ const LIVE_MAX_AGE_MS = 2 * 60 * 1000, LIVE_POLL_MS = 60 * 1000, LIVE_NOW_MS = 4
 const DEFAULTS = {
   telegram: "VHMENKH", messenger: "vhmen.khofficial", facebook: "https://www.facebook.com/vhmen.khofficial", tiktok: "",
   live_time: "", address: "", phone: "", reply_hours: "", delivery_km: "", delivery_en: "", payment_km: "", payment_en: "",
-  exchange_km: "", exchange_en: "", weight_bands: [[50, 60], [60, 70], [70, 80], [80, 90]], stock_max_age_hours: 72,
+  exchange_km: "", exchange_en: "", weight_bands: [[50, 60], [60, 70], [70, 80], [80, 90], [90, 100]], stock_max_age_hours: 72,
   // dot shown next to a stock colour name; a name not listed gets an empty dot (the name is always written)
   colour_dots: {
     "ខ្មៅ": "#1C1C1E", "សរ": "#FFFFFF", "ស": "#FFFFFF", "ប្រផេះ": "#8E9096", "សាច់": "#E3C9AE", "ប៊ិច": "#D6C4A6",
@@ -665,13 +665,13 @@ function searchProducts(list, q, catsById) {
 }
 
 // ---------------------------------------------------------------- chat message (Khmer, the team's style)
-function chatText(o, base) {
+// No link in the message (owner 19 Dec: no random links in customer chats); the code says which product.
+function chatText(o) {
   const L = ["សួស្តីបង ខ្ញុំចង់សួរ/កុម្ម៉ង់"];
   if (o.code) L.push("កូដ: " + o.code);
   const cs = [o.colour ? "ពណ៌: " + o.colour : "", o.size ? "សាយ: " + o.size : ""].filter(Boolean);
   if (cs.length) L.push(cs.join(" · "));
   if (o.ask) L.push(o.ask);
-  if (o.code) L.push("លីង: " + base + "?c=" + encodeURIComponent(o.code));
   return L.join("\n");
 }
 
@@ -683,7 +683,7 @@ const S = {
   infoKey: "", info: new Map(), selloutKey: "", sellout: false,
   guides: { state: "loading", map: null },
   live: { runs: [], at: 0, nowAt: 0, err: "", loading: null }, livePoll: 0, liveTab: -1,
-  weight: 65, band: -1, finder: false, q: "", pick: { code: "", colour: "", size: "" },
+  weight: 65, band: -1, q: "", pick: { code: "", colour: "", size: "" },
 };
 let app = null, toastEl = null;
 const EN = () => S.lang === "en";
@@ -938,13 +938,13 @@ function header() {
       inLink(link(""), { class: "wm", "aria-label": "VH MEN home" }, "VH MEN")),
     h("div", null,
       inLink(link("#search"), { class: "ib", "aria-label": t("ស្វែងរក", "Search") }, icon("search")),
-      S.cfg.telegram ? extLink(tgHref(chatText({}, pageBase())), { class: "ib", "aria-label": t("ឆាតតាម Telegram", "Chat with us on Telegram") }, icon("chat")) : null));
+      S.cfg.telegram ? extLink(tgHref(chatText({})), { class: "ib", "aria-label": t("ឆាតតាម Telegram", "Chat with us on Telegram") }, icon("chat")) : null));
 }
 function backBar(title) {
   return h("header", { class: "top" },
     h("div", null, h("button", { type: "button", class: "ib", "aria-label": t("ត្រឡប់ក្រោយ", "Back"), onclick: back }, icon("back")), inLink(link(""), { class: "wm" }, "VH MEN")),
     h("div", null, title ? null : inLink(link("#search"), { class: "ib", "aria-label": t("ស្វែងរក", "Search") }, icon("search")),
-      S.cfg.telegram ? extLink(tgHref(chatText({}, pageBase())), { class: "ib", "aria-label": t("ឆាតតាម Telegram", "Chat with us on Telegram") }, icon("chat")) : null));
+      S.cfg.telegram ? extLink(tgHref(chatText({})), { class: "ib", "aria-label": t("ឆាតតាម Telegram", "Chat with us on Telegram") }, icon("chat")) : null));
 }
 function liveStrip() {
   wantLive(false);
@@ -997,7 +997,7 @@ function stockNote() {
 }
 function askBlock() {
   return h("section", { class: "ask" }, h("b", null, t("រកមិនឃើញ? សាកសួរក្រុមការងារយើងបាន", "Can't find it? Ask our team")), EN() ? null : h("span", { class: "mu" }, "Can't find it? Ask our team"),
-    h("div", { class: "btns two" }, chatButtons(() => chatText({}, pageBase()), { tg: "TELEGRAM", ms: "MESSENGER" })));
+    h("div", { class: "btns two" }, chatButtons(() => chatText({}), { tg: "TELEGRAM", ms: "MESSENGER" })));
 }
 function howTo() {
   const steps = [["ជ្រើសកូដ ពណ៌ និងសាយ", "Pick a code, colour and size"], ["ឆាតជាមួយ admin តាម Telegram ឬ Messenger", "Chat opens with the code already written"], ["ក្រុមការងារបញ្ជាក់ រួចបង់ប្រាក់", "Our team confirms, you pay and we deliver"]];
@@ -1030,14 +1030,14 @@ function viewClosed() {
   S.title = t("ហាងនឹងបើកឆាប់ៗ", "Opening soon");
   return [header(), h("section", { class: "msg" }, h("h1", null, t("ហាងនឹងបើកឆាប់ៗ", "The shop opens soon")), EN() ? null : h("p", null, "The shop opens soon."),
     h("p", null, tb("សួរកូដ និងសាយក្នុង chat បាន", "You can ask about codes and sizes in chat")),
-    h("div", { class: "btns" }, chatButtons(() => chatText({}, pageBase())))), footer()];
+    h("div", { class: "btns" }, chatButtons(() => chatText({})))), footer()];
 }
 function viewError() {
   S.kind = "wait";
   S.title = t("មិនអាចភ្ជាប់បាន", "Can't connect");
   return [header(), h("section", { class: "msg" }, h("h1", null, t("មិនអាចភ្ជាប់បាន", "Can't connect")), EN() ? null : h("p", null, "Can't connect. Check the internet and try again."),
     h("button", { type: "button", class: "btn dark", onclick: () => { S.catState = "loading"; render(); loadCatalog(); loadStock(); } }, tb("ព្យាយាមម្តងទៀត", "Try again")),
-    h("div", { class: "btns" }, chatButtons(() => chatText({}, pageBase()))))];
+    h("div", { class: "btns" }, chatButtons(() => chatText({}))))];
 }
 function visibleCodes(c) { return c.codes.map(x => S.byCode.get(x)).filter(listed); }
 function viewHome() {
@@ -1087,12 +1087,12 @@ function viewList(slug) {
       inLink(link("?cat=all"), { class: "tab", "aria-current": cur ? null : "page" }, tb("ទាំងអស់", "ALL")),
       S.cats.filter(c => visibleCodes(c).length).map(c => inLink(link("?cat=" + c.slug), { class: "tab", "aria-current": cur === c ? "page" : null }, EN() ? c.en || c.km : c.km + (c.en ? " · " + c.en : "")))),
     unknown ? h("p", { class: "note" }, tb("រកមិនឃើញប្រភេទនេះ បង្ហាញទាំងអស់", "Category not found, showing everything")) : null,
-    h("div", { class: "bar" }, h("span", { class: "count" }, list.length + " " + tb("កូដ", "codes")),
-      h("button", { type: "button", class: "fbtn", "aria-expanded": S.finder ? "true" : "false", onclick: () => { S.finder = !S.finder; render(); } },
-        band ? t("ទម្ងន់ ", "Weight ") + band[0] + "–" + band[1] + " kg" : t("រកសាយតាមទម្ងន់", "Size by weight"), icon("filter", 20))),
-    S.finder ? h("section", { class: "finder" }, h("b", null, "ជ្រើសរេីសទម្ងន់"),
+    h("div", { class: "bar" }, h("span", { class: "count" }, list.length + " " + tb("កូដ", "codes"))),
+    // weight buttons always shown (owner 19 Dec); tap the chosen one again to show all
+    h("section", { class: "finder", "aria-label": t("រកសាយតាមទម្ងន់", "Size by weight") },
+      h("b", null, t("មិនដឹងទំហំ? ដាក់ទម្ងន់ខាងក្រោម", "Not sure? Enter the weight"), EN() ? null : h("small", null, "Not sure? Enter the weight")),
       h("div", { class: "bands" }, bands.map((b, i) => h("button", { type: "button", "aria-pressed": S.band === i ? "true" : "false", onclick: () => pickBand(i) }, b[0] + "–" + b[1]))),
-      band && !S.guides.map ? h("span", { class: "hint" }, S.guides.state === "loading" || S.guides.loading ? t("កំពុងរកសាយ…", "Finding sizes…") : tb("តារាងសាយមិនទាន់មាន សួរក្នុង chat", "Size charts not available, ask in chat")) : null) : null,
+      band && !S.guides.map ? h("span", { class: "hint" }, S.guides.state === "loading" || S.guides.loading ? t("កំពុងរកសាយ…", "Finding sizes…") : tb("តារាងសាយមិនទាន់មាន សួរក្នុង chat", "Size charts not available, ask in chat")) : null),
     stockNote(),
     list.length ? h("div", { class: "grid" }, list.map(p => card(p, fits && fits.get(p.code)))) : h("p", { class: "empty" }, band ? tb("គ្មានកូដត្រូវទម្ងន់នេះទេ", "No codes for this weight") : tb("មិនទាន់មានកូដក្នុងប្រភេទនេះ", "No codes here yet")),
     askBlock()];
@@ -1172,12 +1172,12 @@ function productInfo(p, inf, refresh) {
       recNote = h("span", { class: "recnote" }, t("សាយ " + rec + " អស់ស្តុក" + (sel ? "ក្នុងពណ៌នេះ" : "") + (others.length ? " · នៅមានពណ៌ " + others.join(", ") : ""), rec + " is sold out" + (sel ? " in this colour" : "") + (others.length ? " · still in " + others.join(", ") : "")));
     }
   }
-  out.push(h("div", { class: "wbox" }, h("b", null, t("មិនដឹងសាយ? ដាក់ទម្ងន់គាត់", "Not sure? Enter his weight"), EN() ? null : h("small", null, "Not sure? Enter his weight")),
+  out.push(h("div", { class: "wbox" }, h("b", null, t("មិនដឹងទំហំ? ដាក់ទម្ងន់ខាងក្រោម", "Not sure? Enter the weight"), EN() ? null : h("small", null, "Not sure? Enter the weight")),
     h("div", { class: "step" }, stepper("pw", refresh), recLine), recNote));
   // order by chat
   const sum = [p.code, pick.colour, pick.size].filter(Boolean).join(" · ");
   out.push(h("p", { class: "sum" }, sum));
-  out.push(h("div", { class: "btns" }, chatButtons(() => chatText({ code: p.code, colour: pick.colour, size: pick.size }, pageBase()))));
+  out.push(h("div", { class: "btns" }, chatButtons(() => chatText({ code: p.code, colour: pick.colour, size: pick.size }))));
   out.push(h("p", { class: "hint" }, t("Telegram បើកជាមួយសារ “" + sum + "” រួចហើយ។ Messenger: សារត្រូវបានចម្លង គ្រាន់តែបិទភ្ជាប់។", "Telegram opens with “" + sum + "” already typed. Messenger: the message is copied, just paste it.")));
   // folds
   const rows = guide ? [...guide].sort((a, b) => sizeRank(a[0]) - sizeRank(b[0])) : [];
@@ -1214,7 +1214,7 @@ function viewSoldOut(p) {
     h("span", { class: "bigcode" }, p.code), h("span", { class: "red" }, "SOLD OUT"),
     h("h1", null, t(p.code + " អស់ស្តុកហើយ", p.code + " is sold out")),
     h("p", null, t("សុំទោស កូដនេះលក់អស់ហើយ។ មើលកូដស្រដៀងខាងក្រោម។", "Sorry, this code sold out. Similar codes below.")), EN() ? null : h("p", null, "Sorry, this code sold out. Similar codes below."),
-    h("div", { class: "btns" }, chatButtons(() => chatText({ code: p.code, ask: "កូដនេះនឹងមានមកវិញទេ?" }, pageBase()), { tg: tb("សួរថានឹងមកវិញ", "ASK IF IT COMES BACK"), ms: "MESSENGER" }))),
+    h("div", { class: "btns" }, chatButtons(() => chatText({ code: p.code, ask: "កូដនេះនឹងមានមកវិញទេ?" }), { tg: tb("សួរថានឹងមកវិញ", "ASK IF IT COMES BACK"), ms: "MESSENGER" }))),
     sim.length ? [secHead("កូដស្រដៀង", "SIMILAR"), h("div", { class: "grid" }, sim.map(x => card(x)))] : null];
 }
 function viewNotFound(code) {
@@ -1223,7 +1223,7 @@ function viewNotFound(code) {
     h("h1", null, t("រកមិនឃើញកូដ “" + code + "”", "Code “" + code + "” not found")),
     h("p", null, t("កូដនេះប្រហែលជាមិនទាន់ដាក់លើវេបសាយ ឬអស់ស្តុក។ សាកសួរក្រុមការងារយើងបាន។", "Not on the site yet, or sold out. Ask our team.")), EN() ? null : h("p", null, "Not on the site yet, or sold out. Ask us."),
     h("div", { class: "btns" }, inLink(link("#search"), { class: "btn line", onclick: () => { S.q = ""; } }, tb("ស្វែងរក", "SEARCH")),
-      chatButtons(() => chatText({ ask: "រកកូដ: " + code }, pageBase()), { tg: tb("សួរតាម TELEGRAM", "ASK ON TELEGRAM"), ms: "MESSENGER" })))];
+      chatButtons(() => chatText({ ask: "រកកូដ: " + code }), { tg: tb("សួរតាម TELEGRAM", "ASK ON TELEGRAM"), ms: "MESSENGER" })))];
 }
 function viewSearch(same) {
   S.title = t("ស្វែងរក", "Search");
@@ -1250,7 +1250,7 @@ function searchResults() {
   const res = searchProducts(S.all, q, S.catById);
   if (!res.length) return h("section", { class: "msg" }, h("h1", null, t("រកមិនឃើញ “" + q + "”", "Nothing for “" + q + "”")),
     h("p", null, t("កូដនេះប្រហែលជាមិនទាន់ដាក់លើវេបសាយ ឬអស់ស្តុក។ សាកសួរក្រុមការងារយើងបាន។", "Not on the site yet, or sold out. Ask our team.")),
-    h("div", { class: "btns" }, chatButtons(() => chatText({ ask: "រកកូដ: " + q }, pageBase()), { tg: tb("សួរតាម TELEGRAM", "ASK ON TELEGRAM"), ms: "MESSENGER" })));
+    h("div", { class: "btns" }, chatButtons(() => chatText({ ask: "រកកូដ: " + q }), { tg: tb("សួរតាម TELEGRAM", "ASK ON TELEGRAM"), ms: "MESSENGER" })));
   return [h("p", { class: "lab" }, res.length + t(" លទ្ធផល · results for “", " results for “") + q + "”"),
     res.slice(0, 60).map(p => {
       const inf = info(p), sold = inf && inf.soldOut;
@@ -1299,7 +1299,7 @@ function viewHelp() {
     secHead("សំណួរញឹកញាប់", "QUESTIONS"),
     h("div", { style: null, class: "faq" }, faq.map(([q, en, a]) => h("details", null, h("summary", null, h("span", null, t(q, en), EN() ? null : h("small", { class: "mu" }, " · " + en))), h("div", null, a)))),
     secHead("នៅមានសំណួរ?", "STILL NEED HELP?"),
-    h("div", { class: "btns", style: null }, chatButtons(() => chatText({}, pageBase()), { tg: "TELEGRAM", ms: "MESSENGER" })),
+    h("div", { class: "btns", style: null }, chatButtons(() => chatText({}), { tg: "TELEGRAM", ms: "MESSENGER" })),
     S.cfg.reply_hours ? h("p", { class: "empty" }, tb("ម៉ោងឆ្លើយ", "Reply hours") + ": " + S.cfg.reply_hours) : null,
     footer()];
 }
@@ -1325,7 +1325,7 @@ function sizeBody(rows, tab, refresh) {
     h("section", { class: "info" }, h("b", null, tb("សំខាន់", "Good to know")),
       h("p", { class: "hint" }, t("• តារាងនេះជាតារាងទូទៅ។ កូដនីមួយៗមានតារាងផ្ទាល់ខ្លួននៅទំព័រទំនិញ ព្រោះទ្រនាប់ និងប្រវែងអាវខុសគ្នា។", "• This is a general guide. Each code has its own chart on its page: chest and length differ by style.")),
       h("p", { class: "hint" }, t("• មិនប្រាកដ? សួរពួកយើងក្នុង chat ជាមួយទម្ងន់ និងកម្ពស់។", "• Not sure? Ask us in chat with the weight and height.")),
-      h("div", { class: "btns" }, chatButtons(() => chatText({}, pageBase()))))];
+      h("div", { class: "btns" }, chatButtons(() => chatText({}))))];
 }
 function viewMenu() {
   S.title = t("ម៉ឺនុយ", "Menu");
