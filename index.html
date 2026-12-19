@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zzwDCGqVCFkFAF2j0Rr3+2BZkpKO5+LHTOWt4fbrE0c='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https://firebasestorage.googleapis.com https://wsrv.nl; connect-src https://firestore.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-E1dw1Ilm3diPHDPlMlYR2jsI5AMw2m41btjiweQ3PF0='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https://firebasestorage.googleapis.com https://wsrv.nl; connect-src https://firestore.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#FFFFFF">
 <title>VH MEN · Shop</title>
@@ -723,9 +723,15 @@ function icon(name, size) {
 }
 const inLink = (href, props, ...kids) => h("a", Object.assign({ href, "data-in": "" }, props || {}), kids);
 const extLink = (href, props, ...kids) => h("a", Object.assign({ href, target: "_blank", rel: "noopener noreferrer" }, props || {}), kids);
+// Photo widths sent to the resize service: about 3 real pixels for each screen pixel, so photos stay sharp on
+// phones. "&we" = never bigger than the original photo. Owner 19 Dec: sharper photos (was 1000/400/300, quality 75).
+const PHOTO = { big: 1300, card: 600, small: 450, thumb: 200, q: 85 };
+function photoSrc(url, w) {
+  return SRC.resize ? SRC.resize + encodeURIComponent(url) + "&w=" + w + "&we&output=webp&q=" + PHOTO.q : url;
+}
 function photo(url, w, alt, eager) {
   if (!isPhoto(url)) return null;
-  const img = h("img", { src: SRC.resize ? SRC.resize + encodeURIComponent(url) + "&w=" + w + "&output=webp&q=75" : url, alt: alt || "", loading: eager ? "eager" : "lazy", decoding: "async", referrerpolicy: "no-referrer", fetchpriority: eager ? "high" : null });
+  const img = h("img", { src: photoSrc(url, w), alt: alt || "", loading: eager ? "eager" : "lazy", decoding: "async", referrerpolicy: "no-referrer", fetchpriority: eager ? "high" : null });
   img.addEventListener("error", () => { if (img.getAttribute("data-orig") !== "1") { img.setAttribute("data-orig", "1"); img.src = url; } });
   return img;
 }
@@ -983,13 +989,13 @@ function fitLine(fit) {
 function card(p, fit) {
   const inf = info(p);
   return inLink(link("?c=" + encodeURIComponent(p.code)), { class: "card" },
-    h("div", { class: "ph" }, photo(p.photos[0], 400, p.code + " " + p.name),
+    h("div", { class: "ph" }, photo(p.photos[0], PHOTO.card, p.code + " " + p.name),
       inf && inf.soldOut ? h("span", { class: "badge" }, tb("អស់ស្តុក", "SOLD OUT")) : inf && inf.few ? h("span", { class: "badge" }, tb("មានតិច", "FEW LEFT")) : null),
     h("div", { class: "cb" }, h("span", { class: "nm" }, p.code + " · " + p.name), priceEl(p), swatches(inf, 4), sizeLine(inf), fitLine(fit)));
 }
 function mini(p) {
   return inLink(link("?c=" + encodeURIComponent(p.code)), { class: "mini" },
-    h("div", { class: "ph" }, photo(p.photos[0], 300, p.code)), h("span", { class: "nm" }, p.code + " · " + p.name), priceEl(p));
+    h("div", { class: "ph" }, photo(p.photos[0], PHOTO.small, p.code)), h("span", { class: "nm" }, p.code + " · " + p.name), priceEl(p));
 }
 function stockNote() {
   if (stockUsable() || stockPending()) return null;
@@ -1046,11 +1052,11 @@ function viewHome() {
   const coverOf = c => c.cover || (visibleCodes(c)[0] || {}).photos[0];
   const lastLive = lastLiveList().map(x => x.p).filter(listed).slice(0, 12);
   return [liveStrip(), header(),
-    hero ? inLink(link("?cat=" + hero.slug), { class: "hero" }, photo(coverOf(hero), 1000, hero.km, true),
+    hero ? inLink(link("?cat=" + hero.slug), { class: "hero" }, photo(coverOf(hero), PHOTO.big, hero.km, true),
       h("div", { class: "hero-t" }, h("b", null, EN() ? hero.en || hero.km : hero.km), !EN() && hero.en ? h("span", { class: "en" }, hero.en) : null,
         h("span", { class: "btn dark" }, tb("មើលទាំងអស់", "SHOP NOW")))) : null,
     tiles.length ? [secHead("ប្រភេទ", "CATEGORIES", link("?cat=all")), h("div", { class: "tiles" }, tiles.map(c => inLink(link("?cat=" + c.slug), { class: "tile" },
-      h("div", { class: "sq" }, photo(coverOf(c), 400, c.km)), h("span", null, EN() ? c.en || c.km : [c.km + " ", c.en ? h("small", null, c.en) : null]))))] : null,
+      h("div", { class: "sq" }, photo(coverOf(c), PHOTO.card, c.km)), h("span", null, EN() ? c.en || c.km : [c.km + " ", c.en ? h("small", null, c.en) : null]))))] : null,
     !cats.length ? h("p", { class: "empty" }, tb("មិនទាន់មានកូដលើវេបសាយ សួរក្នុង chat បាន", "No codes on the site yet, ask us in chat")) : null,
     lastLive.length ? [secHead("LIVE មុន", "LAST LIVE", link("#live")), h("div", { class: "row" }, lastLive.map(mini))] : null,
     inLink(link("#size"), { class: "banner" }, h("span", null, h("b", null, t("មិនដឹងសាយ?", "Not sure of the size?")), tb("ដាក់ទម្ងន់ ក្រុមការងារប្រាប់សាយដែលត្រូវ", "Size by weight")), icon("chev")),
@@ -1106,7 +1112,7 @@ function viewProduct(code) {
   S.title = p.code + " · " + p.name;
   if (S.pick.code !== p.code) S.pick = { code: p.code, colour: "", size: "" };
   // gallery (built once; picking a colour or size only refreshes the box below it)
-  const track = h("div", { class: "track", "aria-label": t("រូប", "Photos") }, p.photos.map((u, i) => h("div", { class: "ph" }, photo(u, 1000, p.code + " " + (i + 1) + "/" + p.photos.length, i === 0))));
+  const track = h("div", { class: "track", "aria-label": t("រូប", "Photos") }, p.photos.map((u, i) => h("div", { class: "ph" }, photo(u, PHOTO.big, p.code + " " + (i + 1) + "/" + p.photos.length, i === 0))));
   const counter = p.photos.length > 1 ? h("span", { class: "gn" }, "1 / " + p.photos.length) : null;
   if (counter) track.addEventListener("scroll", () => { counter.textContent = (Math.round(track.scrollLeft / Math.max(1, track.clientWidth)) + 1) + " / " + p.photos.length; }, { passive: true });
   const share = h("button", { type: "button", class: "ib share", "aria-label": t("ចម្លងលីង", "Copy link"), onclick: () => { copyText(pageBase() + "?c=" + encodeURIComponent(p.code)); toast(tb("បានចម្លងលីង", "Link copied")); } }, icon("share", 20));
@@ -1215,7 +1221,7 @@ function similarTo(p) {
 function viewSoldOut(p) {
   S.title = p.code + " · " + t("អស់ស្តុក", "sold out");
   const sim = similarTo(p);
-  return [backBar(), h("section", { class: "msg" }, h("div", { class: "thumbout" }, photo(p.photos[0], 300, p.code)),
+  return [backBar(), h("section", { class: "msg" }, h("div", { class: "thumbout" }, photo(p.photos[0], PHOTO.small, p.code)),
     h("span", { class: "bigcode" }, p.code), h("span", { class: "red" }, "SOLD OUT"),
     h("h1", null, t(p.code + " អស់ស្តុកហើយ", p.code + " is sold out")),
     h("p", null, t("សុំទោស កូដនេះលក់អស់ហើយ។ មើលកូដស្រដៀងខាងក្រោម។", "Sorry, this code sold out. Similar codes below.")), EN() ? null : h("p", null, "Sorry, this code sold out. Similar codes below."),
@@ -1259,7 +1265,7 @@ function searchResults() {
   return [h("p", { class: "lab" }, res.length + t(" លទ្ធផល · results for “", " results for “") + q + "”"),
     res.slice(0, 60).map(p => {
       const inf = info(p), sold = inf && inf.soldOut;
-      return inLink(link("?c=" + encodeURIComponent(p.code)), { class: "lrow" }, h("div", { class: "th ph" }, photo(p.photos[0], 200, p.code)),
+      return inLink(link("?c=" + encodeURIComponent(p.code)), { class: "lrow" }, h("div", { class: "th ph" }, photo(p.photos[0], PHOTO.thumb, p.code)),
         h("div", { class: "tx" }, h("b", null, p.code + " · " + p.name),
           inf ? h("span", { class: sold ? "out" : null }, sold ? tb("អស់ស្តុក", "Sold out") : inf.sizes.filter(x => x[1] > 0).map(x => x[0]).join(" · ") + (inf.few ? " · " + t("មានតិច", "few left") : "")) : null),
         priceEl(p));
@@ -1280,7 +1286,7 @@ function viewLive() {
       h("button", { type: "button", role: "tab", class: "tab", "aria-selected": tab === i ? "true" : "false", onclick: () => { S.liveTab = i; render(); } }, label))),
     list.length ? list.map(({ p, at }) => {
       const inf = info(p), sold = inf && inf.soldOut;
-      return h("div", { class: "lrow" }, h("time", { datetime: at }, hm(at)), inLink(link("?c=" + encodeURIComponent(p.code)), { class: "th ph", tabindex: "-1", "aria-hidden": "true" }, photo(p.photos[0], 200, p.code)),
+      return h("div", { class: "lrow" }, h("time", { datetime: at }, hm(at)), inLink(link("?c=" + encodeURIComponent(p.code)), { class: "th ph", tabindex: "-1", "aria-hidden": "true" }, photo(p.photos[0], PHOTO.thumb, p.code)),
         h("div", { class: "tx" }, h("b", null, p.code + " · " + p.name),
           inf ? h("span", { class: sold ? "out" : null }, sold ? tb("អស់ស្តុក", "Sold out") : inf.sizes.filter(x => x[1] > 0).map(x => x[0]).join(" · ") + (inf.few ? " · " + t("មានតិច", "few left") : "")) : null),
         inLink(link("?c=" + encodeURIComponent(p.code)), { class: sold ? "go out" : "go" }, sold ? t("អស់ស្តុក", "Sold out") : t("មើល", "View")));
@@ -1380,7 +1386,7 @@ function boot() {
 }
 
 const TEST = typeof globalThis !== "undefined" ? globalThis.__VHM_SHOP_TEST__ : null;
-if (TEST && typeof TEST === "object") TEST.api = { SRC, DEFAULTS, readSettings, plain, normCode, normSize, sizeRank, b64ToBytes, inflateRaw, gunzipBytes, gunzipText, sha256Hex, contentJson, checkCatalog, decodeCatalogDoc, indexStock, summarize, looksLikeSellout, parseRange, parseGuides, guideFit, generalTable, parseLiveFeed, nowRun, lastRun, findIn, liveProducts, searchProducts, chatText, dotOf, stockColours, sizeNote };
+if (TEST && typeof TEST === "object") TEST.api = { SRC, DEFAULTS, readSettings, plain, normCode, normSize, sizeRank, b64ToBytes, inflateRaw, gunzipBytes, gunzipText, sha256Hex, contentJson, checkCatalog, decodeCatalogDoc, indexStock, summarize, looksLikeSellout, parseRange, parseGuides, guideFit, generalTable, parseLiveFeed, nowRun, lastRun, findIn, liveProducts, searchProducts, chatText, dotOf, stockColours, sizeNote, PHOTO, photoSrc };
 if (typeof document !== "undefined" && document.getElementById && document.getElementById("app")) boot();
 })();
 </script>
