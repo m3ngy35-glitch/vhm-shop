@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fteG121BrLZl6zhuxoXzROtI8vVtcjw/MnxYUoDHuRg='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https://firebasestorage.googleapis.com https://wsrv.nl; connect-src https://firestore.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Sx+igFk5T0U0eXsvb+3ceve+30FvRua0tMYKz7RoI2g='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https://firebasestorage.googleapis.com https://wsrv.nl; connect-src https://firestore.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#FFFFFF">
 <title>VH MEN · Shop</title>
@@ -94,7 +94,8 @@ footer nav a,.social a{min-height:40px;display:flex;align-items:center}
 .pr{font-size:14px;font-weight:700}
 .pr small{font-weight:400;font-size:12px;color:var(--mu)}
 .sw{display:flex;align-items:center;gap:4px;font-size:11.5px}
-.sw i{width:10px;height:10px;border:1px solid #9A9DA3;display:block;background:var(--g2)}
+.sw i{width:10px;height:10px;border:1px solid #9A9DA3;border-radius:50%;display:block;background:var(--g2)}
+.sw i.unk{background:none;border-style:dashed}
 .sz{display:flex;flex-wrap:wrap;gap:0 7px;font-size:11.5px;letter-spacing:.02em}
 .sz s{color:#6B7078}
 .fit{font-size:11.5px;font-weight:600;color:var(--gr)}
@@ -120,11 +121,12 @@ footer nav a,.social a{min-height:40px;display:flex;align-items:center}
 .lbl{font-size:13px;font-weight:600;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
 .lbl small{font-weight:400;color:var(--mu)}
 .cols{display:flex;flex-wrap:wrap;gap:8px}
-.col{width:48px;height:48px;padding:3px;border:1px solid var(--l1);background:#fff}
-.col[aria-pressed=true]{border:1.5px solid var(--ink)}
-.col i{display:block;width:100%;height:100%;border:1px solid rgba(0,0,0,.12);background-color:var(--g2)}
-.col.out{opacity:.5}
-.col.out i{background-image:linear-gradient(to top right,transparent 47%,#6B7078 48%,#6B7078 52%,transparent 53%)}
+.col{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 13px 0 10px;border:1px solid var(--l1);background:#fff;font:inherit;font-size:14px;color:var(--ink)}
+.col[aria-pressed=true]{border:1.5px solid var(--ink);font-weight:600}
+.col i{flex:none;display:block;width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.18);background-color:var(--g2)}
+.col i.unk{background:none;border:1px dashed #9A9DA3}
+.col.out{opacity:.55}
+.col.out span{text-decoration:line-through}
 .sizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .size{height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:14px;font-weight:600;border:1px solid var(--l4);background:#fff}
 .size small{font-size:10.5px;font-weight:500;color:var(--mu);text-decoration:none}
@@ -210,6 +212,7 @@ table.gt{width:100%;border-collapse:collapse;font-size:14px;white-space:normal}
   OWNER TEXTS. Change only the text between quotes. Leave "" for "not set yet":
   an empty text is not shown (questions then say "ask us in chat").
   Do not type < or > inside these texts.
+  colour_dots: the dot shown next to a stock colour name, e.g. "ស្លែ": "#6E7C5E" (adds to or changes the built-in list).
 -->
 <script type="application/json" id="shop-settings">
 {
@@ -228,7 +231,8 @@ table.gt{width:100%;border-collapse:collapse;font-size:14px;white-space:normal}
   "exchange_km": "",
   "exchange_en": "",
   "weight_bands": [[50, 60], [60, 70], [70, 80], [80, 90]],
-  "stock_max_age_hours": 72
+  "stock_max_age_hours": 72,
+  "colour_dots": {}
 }
 </script>
 <script>
@@ -261,6 +265,14 @@ const DEFAULTS = {
   telegram: "VHMENKH", messenger: "vhmen.khofficial", facebook: "https://www.facebook.com/vhmen.khofficial", tiktok: "",
   live_time: "", address: "", phone: "", reply_hours: "", delivery_km: "", delivery_en: "", payment_km: "", payment_en: "",
   exchange_km: "", exchange_en: "", weight_bands: [[50, 60], [60, 70], [70, 80], [80, 90]], stock_max_age_hours: 72,
+  // dot shown next to a stock colour name; a name not listed gets an empty dot (the name is always written)
+  colour_dots: {
+    "ខ្មៅ": "#1C1C1E", "សរ": "#FFFFFF", "ស": "#FFFFFF", "ប្រផេះ": "#8E9096", "សាច់": "#E3C9AE", "ប៊ិច": "#D6C4A6",
+    "មេឃ": "#A9CBE6", "បៃតង": "#4E7A4F", "ស្លែ": "#6E7C5E", "ដី": "#8A7459", "ដិ": "#8A7459", "កាហ្វេ": "#6B4A35",
+    "ក្រហម": "#C3272B", "ប្រាក់": "#C4C7CC", "ឈូក": "#F2A9BD", "ខៀវ": "#24519C", "ឈាមជ្រូក": "#6E1F25",
+    "លឿង": "#F0C543", "ស្វាយ": "#74509E", "ក្រូច": "#EE8A2E", "ត្រាវ": "#A996BE", "កាពិ": "#8C7A78",
+    "ត្នោត": "#80562E", "ពពក": "#E4E9EF", "កាគី": "#B6A47A", "កាប៊យ": "#4C6B8F",
+  },
 };
 
 // ---------------------------------------------------------------- small helpers
@@ -302,6 +314,11 @@ function readSettings(raw) {
     const v = o[k];
     if (k in check) { if (typeof v === "string" && check[k](v.trim())) c[k] = v.trim(); else console.warn("shop settings: " + k + " is not valid; using default"); }
     else if (k === "stock_max_age_hours") { if (typeof v === "number" && v >= 1 && v <= 720) c[k] = v; }
+    else if (k === "colour_dots") {
+      if (v && typeof v === "object" && !Array.isArray(v) && Object.keys(v).length <= 80) {
+        for (const [n, hex] of Object.entries(v)) if (n.length <= 30 && typeof hex === "string" && /^#[0-9A-Fa-f]{6}$/.test(hex)) c.colour_dots[n] = hex;
+      } else console.warn("shop settings: colour_dots is not valid; using default");
+    }
     else if (k === "weight_bands") {
       if (Array.isArray(v) && v.length >= 1 && v.length <= 8 && v.every(b => Array.isArray(b) && b.length === 2 && b.every(Number.isFinite) && b[0] >= 20 && b[1] > b[0] && b[1] <= 200)) c[k] = v;
     }
@@ -537,6 +554,17 @@ function indexStock(body) {
   return byCode;
 }
 // one code: total = how many colour + size choices are in stock (no piece counts exist)
+// Colours and sizes come ONLY from the stock file, never from product variants.
+function dotOf(name, dots) {
+  const k = normName(name); dots = dots || S.cfg.colour_dots || {};
+  for (const n of Object.keys(dots)) if (normName(n) === k) return dots[n];
+  return "";
+}
+function stockColours(inf) {
+  const out = [], seen = new Set();
+  if (inf) for (const r of inf.rows) { const k = normName(r.colour); if (r.colour && r.qty > 0 && !seen.has(k)) { seen.add(k); out.push(r.colour); } }
+  return out;
+}
 function summarize(entry) {
   const rows = entry && Array.isArray(entry.rows) ? entry.rows : [];
   const sizes = new Map(); let total = 0;
@@ -935,11 +963,12 @@ function priceEl(p, cls) {
   if (!p.price) return null;
   return h("span", { class: cls || "pr" }, p.price_from ? h("small", null, t("ចាប់ពី ", "from ")) : null, p.price);
 }
-function swatches(p, max) {
-  if (!p.colours.length) return null;
-  const shown = p.colours.slice(0, max), sw = h("span", { class: "sw", "aria-label": p.colours.map(c => c.name).join(", ") });
-  shown.forEach(c => { const i = h("i", { title: c.name }); if (c.hex) i.style.backgroundColor = c.hex; sw.append(i); });
-  if (p.colours.length > max) sw.append(h("span", null, "+" + (p.colours.length - max)));
+function swatches(inf, max) {
+  const names = stockColours(inf);
+  if (!names.length) return null;
+  const sw = h("span", { class: "sw", "aria-label": names.join(", ") });
+  names.slice(0, max).forEach(n => { const hex = dotOf(n), i = h("i", { title: n, class: hex ? null : "unk" }); if (hex) i.style.backgroundColor = hex; sw.append(i); });
+  if (names.length > max) sw.append(h("span", null, "+" + (names.length - max)));
   return sw;
 }
 function sizeLine(inf) {
@@ -956,7 +985,7 @@ function card(p, fit) {
   return inLink(link("?c=" + encodeURIComponent(p.code)), { class: "card" },
     h("div", { class: "ph" }, photo(p.photos[0], 400, p.code + " " + p.name),
       inf && inf.soldOut ? h("span", { class: "badge" }, tb("អស់ស្តុក", "SOLD OUT")) : inf && inf.few ? h("span", { class: "badge" }, tb("សល់តិច", "FEW LEFT")) : null),
-    h("div", { class: "cb" }, h("span", { class: "nm" }, p.code + " · " + p.name), priceEl(p), swatches(p, 4), sizeLine(inf), fitLine(fit)));
+    h("div", { class: "cb" }, h("span", { class: "nm" }, p.code + " · " + p.name), priceEl(p), swatches(inf, 4), sizeLine(inf), fitLine(fit)));
 }
 function mini(p) {
   return inLink(link("?c=" + encodeURIComponent(p.code)), { class: "mini" },
@@ -1089,10 +1118,9 @@ function viewProduct(code) {
 function colourModel(p, inf) {
   const out = [], byName = new Map();
   const get = (name, hex) => { const k = normName(name); if (!byName.has(k)) { const c = { name, hex: hex || "", sizes: new Map(), total: 0, rows: 0 }; byName.set(k, c); out.push(c); } return byName.get(k); };
-  p.colours.forEach(c => get(c.name, c.hex));
   let blank = null;
   if (inf) inf.rows.forEach(r => {
-    const c = r.colour ? get(r.colour, "") : (blank = blank || { name: "", sizes: new Map(), total: 0, rows: 0 });
+    const c = r.colour ? get(r.colour, dotOf(r.colour)) : (blank = blank || { name: "", sizes: new Map(), total: 0, rows: 0 });
     c.rows++; c.total += Math.max(0, r.qty);
     if (r.size) c.sizes.set(r.size, (c.sizes.get(r.size) || 0) + Math.max(0, r.qty));
   });
@@ -1112,15 +1140,15 @@ function productInfo(p, inf, refresh) {
   out.push(inf ? h("span", { class: "chk" }, t("ស្តុកពិនិត្យ", "Stock checked ") + whenText(S.stock.at))
     : h("span", { class: "chk warn" }, tb("ស្តុកមិនទាន់បញ្ជាក់ សូមសួរក្នុង chat", "Stock not confirmed, ask us in chat")));
   // colours
-  const named = m.colours.filter(c => !inf || m.colourless || c.rows || p.colours.some(x => x.name === c.name));
+  const named = m.colours;   // stock colours only; none while stock is not confirmed
   if (named.length) {
     out.push(h("div", { class: "lbl" }, tb("ពណ៌", "COLOUR") + ":", h("span", null, pick.colour || "")));
     out.push(h("div", { class: "cols" }, named.map(c => {
       const outOf = inf && !m.colourless && c.total <= 0;
-      const i = h("i"); if (c.hex) i.style.backgroundColor = c.hex;
+      const i = h("i", { class: c.hex ? null : "unk" }); if (c.hex) i.style.backgroundColor = c.hex;
       return h("button", { type: "button", id: "col-" + named.indexOf(c), class: outOf ? "col out" : "col", "aria-pressed": pick.colour === c.name ? "true" : "false",
         "aria-label": c.name + (outOf ? " · " + t("អស់ស្តុក", "sold out") : ""), title: c.name,
-        onclick: () => { pick.colour = pick.colour === c.name ? "" : c.name; refresh(); } }, i);
+        onclick: () => { pick.colour = pick.colour === c.name ? "" : c.name; refresh(); } }, i, h("span", null, c.name));
     })));
   }
   // sizes in this colour
@@ -1347,7 +1375,7 @@ function boot() {
 }
 
 const TEST = typeof globalThis !== "undefined" ? globalThis.__VHM_SHOP_TEST__ : null;
-if (TEST && typeof TEST === "object") TEST.api = { SRC, DEFAULTS, readSettings, plain, normCode, normSize, sizeRank, b64ToBytes, inflateRaw, gunzipBytes, gunzipText, sha256Hex, contentJson, checkCatalog, decodeCatalogDoc, indexStock, summarize, looksLikeSellout, parseRange, parseGuides, guideFit, generalTable, parseLiveFeed, nowRun, lastRun, findIn, liveProducts, searchProducts, chatText };
+if (TEST && typeof TEST === "object") TEST.api = { SRC, DEFAULTS, readSettings, plain, normCode, normSize, sizeRank, b64ToBytes, inflateRaw, gunzipBytes, gunzipText, sha256Hex, contentJson, checkCatalog, decodeCatalogDoc, indexStock, summarize, looksLikeSellout, parseRange, parseGuides, guideFit, generalTable, parseLiveFeed, nowRun, lastRun, findIn, liveProducts, searchProducts, chatText, dotOf, stockColours };
 if (typeof document !== "undefined" && document.getElementById && document.getElementById("app")) boot();
 })();
 </script>
