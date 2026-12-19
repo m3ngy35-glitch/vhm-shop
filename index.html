@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-E1dw1Ilm3diPHDPlMlYR2jsI5AMw2m41btjiweQ3PF0='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https://firebasestorage.googleapis.com https://wsrv.nl; connect-src https://firestore.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Q00pH39LbK7S3hlDvjafuCWg1+KOI1sYMQqlGfjI3YA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https://firebasestorage.googleapis.com https://wsrv.nl; connect-src https://firestore.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#FFFFFF">
 <title>VH MEN · Shop</title>
@@ -1172,6 +1172,11 @@ function productInfo(p, inf, refresh) {
         onclick: () => { if (q > 0) { pick.size = pick.size === s ? "" : s; refresh(); } } }, h("span", { class: "sn" }, s), h("small", null, note));   // only the size is struck, never the word "sold out"
     })));
   }
+  // size guide, right under the sizes (owner 19 Dec)
+  const rows = guide ? [...guide].sort((a, b) => sizeRank(a[0]) - sizeRank(b[0])) : [];
+  out.push(h("div", null,
+    h("details", { open: true }, h("summary", null, tb("តារាងសាយ", "SIZE GUIDE")), h("div", null, rows.length ? guideTable(rows.map(([s, r]) => ({ size: s, min: r.min, max: r.max })), rec)
+      : h("span", null, tb("តារាងសាយសម្រាប់កូដនេះមិនទាន់មាន សួរក្នុង chat", "No chart for this code yet, ask us in chat")), inLink(link("#size"), { class: "more" }, tb("តារាងសាយទូទៅ", "General size guide"))))));
   // weight → size
   let recLine, recNote = null;
   if (!guide) recLine = h("span", { class: "rec no" }, S.guides.loading ? "…" : tb("សូមសួរយើង", "Ask us in chat"));
@@ -1191,10 +1196,7 @@ function productInfo(p, inf, refresh) {
   out.push(h("div", { class: "btns" }, chatButtons(() => chatText({ code: p.code, colour: pick.colour, size: pick.size }))));
   out.push(h("p", { class: "hint" }, t("Telegram បើកជាមួយសារ “" + sum + "” រួចហើយ។ Messenger: សារត្រូវបានចម្លង គ្រាន់តែបិទភ្ជាប់។", "Telegram opens with “" + sum + "” already typed. Messenger: the message is copied, just paste it.")));
   // folds
-  const rows = guide ? [...guide].sort((a, b) => sizeRank(a[0]) - sizeRank(b[0])) : [];
   out.push(h("div", null,
-    h("details", { open: true }, h("summary", null, tb("តារាងសាយ", "SIZE GUIDE")), h("div", null, rows.length ? guideTable(rows.map(([s, r]) => ({ size: s, min: r.min, max: r.max })), rec)
-      : h("span", null, tb("តារាងសាយសម្រាប់កូដនេះមិនទាន់មាន សួរក្នុង chat", "No chart for this code yet, ask us in chat")), inLink(link("#size"), { class: "more" }, tb("តារាងសាយទូទៅ", "General size guide")))),
     h("details", null, h("summary", null, tb("ដឹកជញ្ជូន និងបង់ប្រាក់", "DELIVERY & PAYMENT")), h("div", null, deliveryText(), inLink(link("#help"), { class: "more" }, tb("របៀបកុម្ម៉ង់ & ជំនួយ", "How to order & help"))))));
   return out;
 }
