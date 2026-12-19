@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Q00pH39LbK7S3hlDvjafuCWg1+KOI1sYMQqlGfjI3YA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https://firebasestorage.googleapis.com https://wsrv.nl; connect-src https://firestore.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pjRdlFDMvj/G8dSbkzr7GZNu68FSsw0uXAHOU6T3im0='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https://firebasestorage.googleapis.com https://wsrv.nl; connect-src https://firestore.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#FFFFFF">
 <title>VH MEN · Shop</title>
@@ -94,13 +94,31 @@ footer nav a,.social a{min-height:40px;display:flex;align-items:center}
 .pr{font-size:14px;font-weight:700}
 .pr small{font-weight:400;font-size:12px;color:var(--mu)}
 .sw{display:flex;align-items:center;gap:4px;font-size:11.5px}
-.sw i{width:10px;height:10px;border:1px solid #9A9DA3;border-radius:50%;display:block;background:var(--g2)}
+.sw i{width:10px;height:10px;border:1px solid #9A9DA3;border-radius:0;display:block;background:var(--g2)}
 .sw i.unk{background:none;border-style:dashed}
 .sz{display:flex;flex-wrap:wrap;gap:0 7px;font-size:11.5px;letter-spacing:.02em}
 .sz s{color:#6B7078}
 .fit{font-size:11.5px;font-weight:600;color:var(--gr)}
 .fit.unk{color:var(--mu);font-weight:400}
 .badge{position:absolute;left:0;top:0;padding:4px 8px;background:#fff;color:var(--rd);font-size:11px;font-weight:700;letter-spacing:.03em}
+.ph .ct{display:flex;height:100%;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+.ph .ct::-webkit-scrollbar{display:none}
+.ph .ct>img{flex:0 0 100%;scroll-snap-align:start}
+.pbar{position:absolute;left:10px;right:10px;bottom:8px;display:flex;gap:3px;pointer-events:none}
+.pbar i{flex:1;height:2px;background:rgba(255,255,255,.75)}
+.pbar i.on{background:var(--ink)}
+.vw{display:flex}
+.vw button{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#9A9DA3}
+.vw button[aria-pressed=true]{color:var(--ink)}
+.gal .track{cursor:zoom-in}
+.fvopen,.fvopen body{overflow:hidden}
+.fv{position:fixed;inset:0;z-index:60;background:#000}
+.fv .track{height:100%}
+.fv .track>div{flex:0 0 100%;scroll-snap-align:start;display:flex;align-items:center}
+.fv .track img{height:auto;max-height:100%;object-fit:contain}
+.fv .x{position:absolute;right:6px;top:calc(6px + env(safe-area-inset-top));color:#fff}
+.fv .x:focus-visible{outline-color:#fff}
+.fv .gn{background:none;color:#fff;left:0;right:0;text-align:center;bottom:calc(16px + env(safe-area-inset-bottom))}
 .ask{padding:32px 16px 40px;display:flex;flex-direction:column;gap:6px;text-align:center}
 .ask b{font-size:16px}
 .ask .btns{margin-top:10px}
@@ -202,7 +220,8 @@ table.gt{width:100%;border-collapse:collapse;font-size:14px;white-space:normal}
 @keyframes sk{to{background-position:-200% 0}}
 .skl{height:14px;margin:10px 12px 0;width:60%}
 @media (prefers-reduced-motion:reduce){.dot.on,.sk{animation:none}}
-@media (min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.ttl{font-size:36px}}
+@media (max-width:699px){.grid.one{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:700px){.vw{display:none}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.ttl{font-size:36px}}
 @media (min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.pp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;padding:16px 16px 0}.hero{aspect-ratio:16/9}}
 </style>
 </head>
@@ -257,7 +276,7 @@ const SRC = {
   fonts: "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Kantumruy+Pro:wght@400;600;700&display=swap",
 };
 const SCHEMA = "vhm-shop-catalog", VERSION = 1;
-const LS = { cat: "vhmshop_catalog_v1", stock: "vhmshop_stock_v2", lang: "vhmshop_lang", weight: "vhmshop_weight", band: "vhmshop_band" };
+const LS = { cat: "vhmshop_catalog_v1", stock: "vhmshop_stock_v2", lang: "vhmshop_lang", weight: "vhmshop_weight", band: "vhmshop_band", cols: "vhmshop_cols" };
 const OLD_LS = ["vhmshop_stock_v1", "vhmshop_guides_v1"];   // earlier test builds: removed from the phone
 const STOCK_CHECK_MS = 5 * 60 * 1000, CATALOG_CHECK_MS = 30 * 60 * 1000;
 const LIVE_MAX_AGE_MS = 2 * 60 * 1000, LIVE_POLL_MS = 60 * 1000, LIVE_NOW_MS = 4 * 3600 * 1000, FETCH_TIMEOUT_MS = 15000;
@@ -683,7 +702,7 @@ const S = {
   infoKey: "", info: new Map(), selloutKey: "", sellout: false,
   guides: { state: "loading", map: null },
   live: { runs: [], at: 0, nowAt: 0, err: "", loading: null }, livePoll: 0, liveTab: -1,
-  weight: 65, band: -1, q: "", pick: { code: "", colour: "", size: "" },
+  weight: 65, band: -1, cols: 2, q: "", pick: { code: "", colour: "", size: "" },
 };
 let app = null, toastEl = null;
 const EN = () => S.lang === "en";
@@ -714,6 +733,7 @@ const ICONS = {
   menu: "M4 8h16M4 16h16", search: "M18 11a7 7 0 1 1-14 0a7 7 0 1 1 14 0M20 20l-3.5-3.5",
   chat: "M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z", chev: "M9 6l6 6-6 6", back: "M15 6l-6 6 6 6",
   close: "M6 6l12 12M18 6L6 18", share: "M12 4v11M7.5 8.5L12 4l4.5 4.5M5 13v7h14v-7", filter: "M4 7h16M7 12h10M10 17h4",
+  g1: "M7 4h10v16H7z", g2: "M4 4h7v16H4zM13 4h7v16h-7z",
 };
 function icon(name, size) {
   const NS = "http://www.w3.org/2000/svg", s = document.createElementNS(NS, "svg"), z = String(size || 22);
@@ -986,10 +1006,30 @@ function fitLine(fit) {
   if (fit.size) return h("span", { class: "fit" }, "✓ " + t("សាយ " + fit.size + " ត្រូវ", fit.size + " fits"));
   return h("span", { class: "fit unk" }, t("សួរសាយក្នុង chat", "Ask the size in chat"));
 }
-function card(p, fit) {
+// Card photos (owner 19 Dec, "gallery"): swipe a card to see the code's other photos (max 5).
+// Only the first photo loads with the page; the others load when the card is first swiped.
+const CARD_PHOTOS = 5;
+function cardPhotos(p, w, alt) {
+  const urls = p.photos.filter(isPhoto).slice(0, CARD_PHOTOS);
+  if (urls.length < 2) return photo(p.photos[0], w, alt);
+  const imgs = urls.map((u, i) => {
+    const img = photo(u, w, i ? "" : alt);
+    if (i) { img.dataset.later = img.getAttribute("src"); img.removeAttribute("src"); img.setAttribute("loading", "eager"); }
+    return img;
+  });
+  const ct = h("div", { class: "ct" }, imgs), bar = h("div", { class: "pbar", "aria-hidden": "true" }, urls.map((u, i) => h("i", { class: i ? null : "on" })));
+  let woke = false;
+  ct.addEventListener("scroll", () => {
+    if (!woke) { woke = true; imgs.forEach(img => { if (img.dataset.later) { img.src = img.dataset.later; delete img.dataset.later; } }); }
+    const n = Math.round(ct.scrollLeft / Math.max(1, ct.clientWidth));
+    [...bar.children].forEach((b, i) => b.classList.toggle("on", i === n));
+  }, { passive: true });
+  return [ct, bar];
+}
+function card(p, fit, big) {
   const inf = info(p);
   return inLink(link("?c=" + encodeURIComponent(p.code)), { class: "card" },
-    h("div", { class: "ph" }, photo(p.photos[0], PHOTO.card, p.code + " " + p.name),
+    h("div", { class: "ph" }, cardPhotos(p, big ? PHOTO.big : PHOTO.card, p.code + " " + p.name),
       inf && inf.soldOut ? h("span", { class: "badge" }, tb("អស់ស្តុក", "SOLD OUT")) : inf && inf.few ? h("span", { class: "badge" }, tb("មានតិច", "FEW LEFT")) : null),
     h("div", { class: "cb" }, h("span", { class: "nm" }, p.code + " · " + p.name), priceEl(p), swatches(inf, 4), sizeLine(inf), fitLine(fit)));
 }
@@ -1062,6 +1102,9 @@ function viewHome() {
     inLink(link("#size"), { class: "banner" }, h("span", null, h("b", null, t("មិនដឹងសាយ?", "Not sure of the size?")), tb("ដាក់ទម្ងន់ ក្រុមការងារប្រាប់សាយដែលត្រូវ", "Size by weight")), icon("chev")),
     howTo(), footer()];
 }
+// 1 or 2 photos per row on phones (owner 19 Dec, "gallery"), remembered on this phone. 1 per row uses the big photos.
+const narrow = () => !window.matchMedia || window.matchMedia("(max-width: 699px)").matches;
+const setCols = n => { S.cols = n; store.set(LS.cols, String(n)); render(); };
 function viewList(slug) {
   const cur = slug && S.slugs.get(slug) || null;
   if (cur && slug !== cur.slug) history.replaceState(history.state, "", link("?cat=" + cur.slug));   // old link name → new one
@@ -1093,14 +1136,15 @@ function viewList(slug) {
       inLink(link("?cat=all"), { class: "tab", "aria-current": cur ? null : "page" }, tb("ទាំងអស់", "ALL")),
       S.cats.filter(c => visibleCodes(c).length).map(c => inLink(link("?cat=" + c.slug), { class: "tab", "aria-current": cur === c ? "page" : null }, EN() ? c.en || c.km : c.km + (c.en ? " · " + c.en : "")))),
     unknown ? h("p", { class: "note" }, tb("រកមិនឃើញប្រភេទនេះ បង្ហាញទាំងអស់", "Category not found, showing everything")) : null,
-    h("div", { class: "bar" }, h("span", { class: "count" }, list.length + " " + tb("កូដ", "codes"))),
+    h("div", { class: "bar" }, h("span", { class: "count" }, list.length + " " + tb("កូដ", "codes")),
+      h("div", { class: "vw" }, [1, 2].map(n => h("button", { type: "button", "aria-label": n + " per row", "aria-pressed": S.cols === n ? "true" : "false", onclick: () => setCols(n) }, icon("g" + n, 22))))),
     // weight buttons always shown (owner 19 Dec); tap the chosen one again to show all
     h("section", { class: "finder", "aria-label": t("រកសាយតាមទម្ងន់", "Size by weight") },
       h("b", null, t("មិនដឹងទំហំ? ដាក់ទម្ងន់ខាងក្រោម", "Not sure? Enter the weight"), EN() ? null : h("small", null, "Not sure? Enter the weight")),
       h("div", { class: "bands" }, bands.map((b, i) => h("button", { type: "button", "aria-pressed": S.band === i ? "true" : "false", onclick: () => pickBand(i) }, b[0] + "–" + b[1]))),
       band && !S.guides.map ? h("span", { class: "hint" }, S.guides.state === "loading" || S.guides.loading ? t("កំពុងរកសាយ…", "Finding sizes…") : tb("តារាងសាយមិនទាន់មាន សួរក្នុង chat", "Size charts not available, ask in chat")) : null),
     stockNote(),
-    list.length ? h("div", { class: "grid" }, list.map(p => card(p, fits && fits.get(p.code)))) : h("p", { class: "empty" }, band ? tb("គ្មានកូដត្រូវទម្ងន់នេះទេ", "No codes for this weight") : tb("មិនទាន់មានកូដក្នុងប្រភេទនេះ", "No codes here yet")),
+    list.length ? h("div", { class: "grid" + (S.cols === 1 ? " one" : "") }, list.map(p => card(p, fits && fits.get(p.code), S.cols === 1 && narrow()))) : h("p", { class: "empty" }, band ? tb("គ្មានកូដត្រូវទម្ងន់នេះទេ", "No codes for this weight") : tb("មិនទាន់មានកូដក្នុងប្រភេទនេះ", "No codes here yet")),
     askBlock()];
 }
 function viewProduct(code) {
@@ -1112,7 +1156,9 @@ function viewProduct(code) {
   S.title = p.code + " · " + p.name;
   if (S.pick.code !== p.code) S.pick = { code: p.code, colour: "", size: "" };
   // gallery (built once; picking a colour or size only refreshes the box below it)
-  const track = h("div", { class: "track", "aria-label": t("រូប", "Photos") }, p.photos.map((u, i) => h("div", { class: "ph" }, photo(u, PHOTO.big, p.code + " " + (i + 1) + "/" + p.photos.length, i === 0))));
+  const at = el => Math.round(el.scrollLeft / Math.max(1, el.clientWidth));
+  const track = h("div", { class: "track", "aria-label": t("រូប", "Photos"), tabindex: "0", onclick: e => openViewer(p, at(e.currentTarget)),
+    onkeydown: e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openViewer(p, at(e.currentTarget)); } } }, p.photos.map((u, i) => h("div", { class: "ph" }, photo(u, PHOTO.big, p.code + " " + (i + 1) + "/" + p.photos.length, i === 0))));
   const counter = p.photos.length > 1 ? h("span", { class: "gn" }, "1 / " + p.photos.length) : null;
   if (counter) track.addEventListener("scroll", () => { counter.textContent = (Math.round(track.scrollLeft / Math.max(1, track.clientWidth)) + 1) + " / " + p.photos.length; }, { passive: true });
   const share = h("button", { type: "button", class: "ib share", "aria-label": t("ចម្លងលីង", "Copy link"), onclick: () => { copyText(pageBase() + "?c=" + encodeURIComponent(p.code)); toast(tb("បានចម្លងលីង", "Link copied")); } }, icon("share", 20));
@@ -1120,6 +1166,46 @@ function viewProduct(code) {
   const fill = () => { const f = document.activeElement && document.activeElement.id; box.replaceChildren(); add(box, productInfo(p, inf, fill)); if (f && box.querySelector("#" + f)) box.querySelector("#" + f).focus({ preventScroll: true }); };
   fill();
   return [backBar(), h("div", { class: "pp" }, h("div", { class: "gal" }, track, counter, share), box)];
+}
+// Full-screen photos (owner 19 Dec, "gallery"): the whole photo on black, swipe, ✕ / Esc / the phone's Back closes.
+// Only the photo shown and its neighbours load.
+let viewerShut = null;
+const HOVER = () => !!window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+function openViewer(p, start) {
+  const urls = p.photos.filter(isPhoto);
+  if (viewerShut || !urls.length) return;
+  start = Math.min(Math.max(0, start | 0), urls.length - 1);
+  const was = document.activeElement;
+  const imgs = urls.map((u, i) => {
+    const img = photo(u, PHOTO.big, p.code + " " + (i + 1) + "/" + urls.length);
+    img.dataset.later = img.getAttribute("src"); img.removeAttribute("src"); img.setAttribute("loading", "eager");
+    return img;
+  });
+  const tr = h("div", { class: "track" }, imgs.map(img => h("div", null, img)));
+  const n = urls.length > 1 ? h("span", { class: "gn", "aria-live": "polite" }, (start + 1) + " / " + urls.length) : null;
+  const at = () => Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth));
+  const show = i => imgs.forEach((img, k) => { if (Math.abs(k - i) <= 1 && img.dataset.later) { img.src = img.dataset.later; delete img.dataset.later; } });
+  const move = d => tr.scrollTo({ left: (at() + d) * tr.clientWidth, behavior: "smooth" });
+  let pushed = false;
+  const close = () => { if (pushed && history.state && history.state.fv) history.back(); else if (viewerShut) viewerShut(); };
+  const x = h("button", { type: "button", class: "ib x", "aria-label": t("បិទ", "Close"), onclick: close }, icon("close", 24));
+  const ov = h("div", { class: "fv", role: "dialog", "aria-modal": "true", "aria-label": p.code + " · " + t("រូប", "Photos") }, tr, n, x);
+  const key = e => {
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowRight") move(1);
+    else if (e.key === "ArrowLeft") move(-1);
+    else if (e.key === "Tab") { e.preventDefault(); x.focus(); }
+  };
+  tr.addEventListener("scroll", () => { const i = at(); show(i); if (n) n.textContent = (i + 1) + " / " + urls.length; }, { passive: true });
+  tr.addEventListener("click", e => { if (!HOVER()) return; const r = tr.getBoundingClientRect(); move(e.clientX < r.left + r.width / 2 ? -1 : 1); });   // mouse: left half = back, right half = next
+  viewerShut = () => {
+    viewerShut = null; ov.remove(); document.removeEventListener("keydown", key); document.documentElement.classList.remove("fvopen");
+    if (was && was.focus) was.focus({ preventScroll: true });
+  };
+  try { history.pushState(Object.assign({}, history.state, { fv: 1 }), ""); pushed = true; } catch (e) {}   // so the phone's Back closes the photos, not the page
+  document.body.append(ov); document.documentElement.classList.add("fvopen");
+  show(start); tr.scrollLeft = start * tr.clientWidth;
+  document.addEventListener("keydown", key); x.focus({ preventScroll: true });
 }
 function colourModel(p, inf) {
   const out = [], byName = new Map();
@@ -1368,13 +1454,14 @@ function boot() {
   S.lang = store.get(LS.lang) === "en" ? "en" : "km";
   document.documentElement.lang = S.lang === "en" ? "en" : "km";
   S.weight = clampW(store.get(LS.weight) || 65);
+  S.cols = store.get(LS.cols) === "1" ? 1 : 2;
   try { const b = Number(sessionStorage.getItem(LS.band)); S.band = Number.isInteger(b) && sessionStorage.getItem(LS.band) !== null ? b : -1; } catch (e) {}
   toastEl = h("div", { class: "toast", role: "status", "aria-live": "polite" });
   document.body.append(toastEl);
   const f = document.createElement("link"); f.rel = "stylesheet"; f.href = SRC.fonts; document.head.append(f);   // not render-blocking
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   document.addEventListener("click", onClick);
-  window.addEventListener("popstate", e => render({ y: (e.state && e.state.y) || 0 }));
+  window.addEventListener("popstate", e => { if (viewerShut) { viewerShut(); return; } render({ y: (e.state && e.state.y) || 0 }); });   // Back with the full-screen photos open only closes them
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) return;
     if (Date.now() - S.stock.checkedAt > STOCK_CHECK_MS) loadStock();
